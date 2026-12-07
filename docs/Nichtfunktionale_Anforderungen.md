@@ -1,4 +1,4 @@
-| ID | Kategorie| Anforderung | Abnahmekriterium |
+|ID|Kategorie|Anforderung|Abnahmekriterium|
 
 |---|---|---|---|
 
