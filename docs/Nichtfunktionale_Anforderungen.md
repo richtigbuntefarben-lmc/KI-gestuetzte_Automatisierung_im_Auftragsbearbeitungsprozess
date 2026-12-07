@@ -2,7 +2,7 @@
 
 |---|---|---|---|
 
-| NFA-01 | Performance | Die Anwendung muss Bestellungen innerhalb einer angemessenen Zeit verarbeiten können. | Eine Bestellung wird innerhalb von maximal 10 Sekunden verarbeitet (ohne manuelle Prüfung und externe API-Verzögerungen). |
+|NFA-01|Performance|Die Anwendung muss Bestellungen innerhalb einer angemessenen Zeit verarbeiten können.|Eine Bestellung wird innerhalb von maximal 10 Sekunden verarbeitet (ohne manuelle Prüfung und externe API-Verzögerungen).|
 
 | NFA-02 | Zuverlässigkeit | Die Anwendung muss auch bei fehlerhaften oder unvollständigen Eingabedaten stabil bleiben. | Fehlerhafte Eingaben führen nicht zum Absturz der Anwendung. Fehler werden protokolliert und nachvollziehbar angezeigt. |
 
