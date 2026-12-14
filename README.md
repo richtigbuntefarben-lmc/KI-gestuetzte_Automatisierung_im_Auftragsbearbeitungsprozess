@@ -45,7 +45,7 @@ The project develops an AI-supported application that automates the order proces
 - **Workflow automation** – the entire process runs automatically with n8n, from incoming order to ERP transfer.
 - **Process and quality dashboard** – KPIs such as automation rate, exception rate, lead time and extraction accuracy measured against a ground truth.
 
-# # System Architcture
+# # System Architecture
 The system consists of the following main components:
 
 - **n8n** orchestrates the workflow: it detects new orders, calls the Order Service, waits between retry attempts and notifies employees.
