@@ -86,6 +86,6 @@ Further documentation (in German):
 
 # # Installation
 # # Demonstration
-# # Testing and Evaluatioon
+# # Testing and Evaluation
 # # Security and Data Privacy
 # # Project Team and Contributions
