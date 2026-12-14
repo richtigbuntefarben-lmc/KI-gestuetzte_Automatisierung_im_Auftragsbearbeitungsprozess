@@ -390,4 +390,3 @@ Konfiguration (Datenbankzugang, URLs, Ordner, Modellname, maximale Versuche, War
 | OP-03 | Maximale Anzahl an Übertragungsversuchen und Wartezeit? | Vorschlag: 3 Versuche, 60 Sekunden Wartezeit, in der `.env` einstellbar |
 | OP-04 | Schwellenwerte für Konfidenz und Artikelabgleich? | Startwerte siehe interfaces.md, Abschnitt 6. Anpassung nach Evaluation. |
 | OP-05 | Benachrichtigung der Mitarbeiter? | Nur Arbeitsliste oder zusätzlich E-Mail über n8n |
-| OP-06 | Die Projektdatei gibt für Phase 3 „SQLite als Datenbank“ vor. | Vorgabe auf MySQL 8 ändern (Entscheidung des Teams), ebenso „SQL/SQLite“ in Projektdefinition und Technologiefluss |
