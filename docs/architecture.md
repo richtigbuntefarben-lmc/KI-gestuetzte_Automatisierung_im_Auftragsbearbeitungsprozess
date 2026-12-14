@@ -50,18 +50,18 @@ Die Architektur folgt den Pools und Lanes des Soll-Prozesses:
 | **Eingangskanäle** | Bestellungen kommen per E-Mail oder als PDF-/Excel-Datei im Eingangsordner an. | IMAP, Dateisystem | FA-01 … FA-03 |
 | **n8n** | Löst die Verarbeitung aus, ruft den Order Service auf, wartet zwischen Übertragungsversuchen, benachrichtigt Mitarbeiter. | n8n | FA-37, FA-42 |
 | **Order Service – REST-API** | Einheitlicher Zugang für n8n und die Oberfläche. Meldet sich per Webhook bei n8n, wenn ein Mitarbeiter eine Bestellung freigegeben hat. | FastAPI | – |
-| 1 Import & Eingangsprüfung | Liest E-Mail, PDF und Excel ein, erzeugt Rohdaten als JSON, legt das Original ab, prüft die Eingabedaten (lesbar, nicht leer, unterstütztes Format), berechnet einen Inhalts-Hash. | Python, pypdf, OpenPyXL | FA-01 … FA-05 |
-| 2 KI-Extraktion | Übergibt die Rohdaten mit dem Extraktionsprompt an das LLM, prüft die Antwort gegen das JSON-Schema, speichert Textstelle und Konfidenz je Wert. | Qwen über Ollama, Prompt Engineering | FA-07 … FA-09, TA-01 |
+| 1 Import & Eingangsprüfung | Liest E-Mail, PDF und Excel ein, erzeugt Rohdaten als JSON, legt das Original ab, prüft die Eingabedaten (lesbar, nicht leer, unterstütztes Format), berechnet einen Inhalts-Hash. | Python, pypdf, OpenPyXL | FA-0 bis FA-05 |
+| 2 KI-Extraktion | Übergibt die Rohdaten mit dem Extraktionsprompt an das LLM, prüft die Antwort gegen das JSON-Schema, speichert Textstelle und Konfidenz je Wert. | Qwen über Ollama, Prompt Engineering | FA-0 bis FA-09, TA-01 |
 | 3 Bereinigung | Vereinheitlicht Datum, Mengen, Einheiten, Produktbezeichnungen und Orte. Korrigiert offensichtliche Tippfehler. | Pandas | FA-10 … FA-14 |
-| 4 Stammdatenabgleich | Ordnet Kunde, Niederlassung und Artikel zu, übernimmt Preise, erstellt Kandidatenlisten bei Mehrdeutigkeit. | SQL, RapidFuzz, Sentence Transformers | FA-15 … FA-20 |
-| 5 Qualitätsprüfung | Prüft Pflichtfelder, Mengen, Datum, Duplikate, Ergänzungen und Widersprüche, schreibt das Prüfprotokoll und entscheidet „Bestellung fehlerfrei?“. | Python (Regelwerk) | FA-21 … FA-28 |
-| 6 ERP-Übergabe | Prüft den ERP-Status, überträgt, wertet die Rückmeldung aus, bestimmt die Fehlerart und zählt die Versuche. | HTTP-Client | FA-34 … FA-37 |
+| 4 Stammdatenabgleich | Ordnet Kunde, Niederlassung und Artikel zu, übernimmt Preise, erstellt Kandidatenlisten bei Mehrdeutigkeit. | SQL, RapidFuzz, Sentence Transformers | FA-15 bis FA-20 |
+| 5 Qualitätsprüfung | Prüft Pflichtfelder, Mengen, Datum, Duplikate, Ergänzungen und Widersprüche, schreibt das Prüfprotokoll und entscheidet „Bestellung fehlerfrei?“. | Python (Regelwerk) | FA-21 bis FA-28 |
+| 6 ERP-Übergabe | Prüft den ERP-Status, überträgt, wertet die Rückmeldung aus, bestimmt die Fehlerart und zählt die Versuche. | HTTP-Client | FA-34 bis FA-37 |
 | 7 Kennzahlen & Evaluation | Berechnet Prozess- und Qualitätskennzahlen und vergleicht Ergebnisse mit der Ground Truth. | SQL, Pandas | FA-38, FA-39 |
 | **Qwen / Ollama** | Extrahiert strukturierte Bestelldaten aus den Rohdaten. | Ollama (lokal) | FA-07 |
 | **Sentence Transformers** | Berechnet Vektoren für Artikelbeschreibungen und Bestellpositionen. | Hugging Face (lokal) | FA-18, FA-19 |
 | **Order-Datenbank** | Stammdaten, Bestellungen, Prüfprotokoll, Ereignisse, Ground Truth. | SQL | – |
 | **Stamm- und Testdaten** | Artikel und Kunden aus UCI Online Retail II (oder anderer Quelle), Testbestellungen, Soll-Ergebnisse. | Pandas | – |
-| **Streamlit-Oberfläche** | Arbeitsliste, Prüfansicht mit Original, Korrektur und Freigabe, Übertragungsfehler, Dashboard, Bestellübersicht. | Streamlit | FA-29 … FA-32, FA-40, FA-41 |
+| **Streamlit-Oberfläche** | Arbeitsliste, Prüfansicht mit Original, Korrektur und Freigabe, Übertragungsfehler, Dashboard, Bestellübersicht. | Streamlit | FA-29 bis FA-32, FA-40, FA-41 |
 | **ERP-Simulation** | Nimmt Bestellungen entgegen, validiert sie und meldet Auftragsnummer oder Fehler zurück. | FastAPI, SQL (ERP-Datenbank) | FA-33 |
 
 ---
