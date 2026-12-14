@@ -1,0 +1,84 @@
+branch_id,customer_id,name,street,postal_code,city
+1,12748,Hauptsitz,32 Oxford Street,W1C 1JB,London
+2,12748,Niederlassung Liverpool,29 Bold Street,L1 4EU,Liverpool
+3,17841,Hauptsitz,87 Donegall Place,BT1 5BA,Belfast
+4,14606,Hauptsitz,76 Buchanan Street,G1 3JE,Glasgow
+5,14606,Niederlassung Cardiff,55 Queen Street,CF10 2BE,Cardiff
+6,15311,Hauptsitz,28 Queen Street,CF10 2BE,Cardiff
+7,13089,Hauptsitz,4 Oxford Street,SA1 3JW,Swansea
+8,17850,Hauptsitz,29 Buchanan Street,G1 3JE,Glasgow
+9,17850,Niederlassung Norwich,58 Gentleman's Walk,NR2 1NA,Norwich
+10,14527,Hauptsitz,90 Oxford Street,W1C 1JB,London
+11,14527,Niederlassung Birmingham,55 New Street,B2 4DU,Birmingham
+12,13798,Hauptsitz,28 Market Street,M1 1PT,Manchester
+13,15039,Hauptsitz,49 Fargate,S1 2HE,Sheffield
+14,15039,Niederlassung Belfast,13 Donegall Place,BT1 5BA,Belfast
+15,15039,Niederlassung Cardiff,46 Queen Street,CF10 2BE,Cardiff
+16,16029,Hauptsitz,104 Oxford Street,SA1 3JW,Swansea
+17,16029,Niederlassung Liverpool,6 Bold Street,L1 4EU,Liverpool
+18,18102,Hauptsitz,119 Buchanan Street,G1 3JE,Glasgow
+19,18102,Niederlassung Belfast,49 Donegall Place,BT1 5BA,Belfast
+20,15061,Hauptsitz,107 Northumberland Street,NE1 7AF,Newcastle upon Tyne
+21,13408,Hauptsitz,25 Long Row,NG1 6JE,Nottingham
+22,13408,Niederlassung Aberdeen,91 Union Street,AB11 6BB,Aberdeen
+23,16422,Hauptsitz,99 Broadmead,BS1 3EU,Bristol
+24,17377,Hauptsitz,110 Queen Street,CF10 2BE,Cardiff
+25,12921,Hauptsitz,49 Donegall Place,BT1 5BA,Belfast
+26,17243,Hauptsitz,21 Long Row,NG1 6JE,Nottingham
+27,13767,Hauptsitz,86 Briggate,LS1 6NP,Leeds
+28,13694,Hauptsitz,78 Queen Street,CF10 2BE,Cardiff
+29,17675,Hauptsitz,21 Buchanan Street,G1 3JE,Glasgow
+30,17675,Niederlassung Bristol,60 Broadmead,BS1 3EU,Bristol
+31,14680,Hauptsitz,29 Buchanan Street,G1 3JE,Glasgow
+32,15005,Hauptsitz,106 Princes Street,EH2 4TG,Edinburgh
+33,15005,Niederlassung Bristol,5 Broadmead,BS1 3EU,Bristol
+34,12971,Hauptsitz,9 Stonegate,YO1 8AW,York
+35,12971,Niederlassung Liverpool,28 Bold Street,L1 4EU,Liverpool
+36,17757,Hauptsitz,84 Union Street,AB11 6BB,Aberdeen
+37,17757,Niederlassung Sheffield,64 Fargate,S1 2HE,Sheffield
+38,17757,Niederlassung Leeds,51 Briggate,LS1 6NP,Leeds
+39,13468,Hauptsitz,18 North Street,BN1 1RH,Brighton
+40,13468,Niederlassung Manchester,32 Market Street,M1 1PT,Manchester
+41,13468,Niederlassung Liverpool,96 Bold Street,L1 4EU,Liverpool
+42,12471,Hauptsitz,Mönckebergstraße 75,20095,Hamburg
+43,12471,Niederlassung Potsdam,Brandenburger Straße 55,14467,Potsdam
+44,12621,Hauptsitz,Breiter Weg 18,39104,Magdeburg
+45,12621,Niederlassung Mainz,Große Bleiche 66,55116,Mainz
+46,12621,Niederlassung Düsseldorf,Königsallee 64,40212,Düsseldorf
+47,12720,Hauptsitz,Leopoldstraße 111,80802,München
+48,12474,Hauptsitz,Große Bleiche 102,55116,Mainz
+49,12709,Hauptsitz,Königstraße 49,70173,Stuttgart
+50,12709,Niederlassung Hannover,Georgstraße 77,30159,Hannover
+51,12682,Hauptsitz,111 Rue Le Bastard,35000,Rennes
+52,12682,Niederlassung Bordeaux,2 Rue Sainte-Catherine,33000,Bordeaux
+53,12682,Niederlassung Orléans,88 Rue de la République,45000,Orléans
+54,12681,Hauptsitz,97 Rue du Gros-Horloge,76000,Rouen
+55,12681,Niederlassung Rennes,35 Rue Le Bastard,35000,Rennes
+56,12437,Hauptsitz,38 Rue Faidherbe,59800,Lille
+57,12437,Niederlassung Lyon,56 Rue de la République,69002,Lyon
+58,12583,Hauptsitz,93 Rue de Rivoli,75001,Paris
+59,13520,Hauptsitz,Multergasse 117,9000,St. Gallen
+60,13520,Niederlassung Basel,Freie Strasse 14,4001,Basel
+61,13520,Niederlassung Aarau,Bahnhofstrasse 112,5000,Aarau
+62,12451,Hauptsitz,Bahnhofstrasse 20,5000,Aarau
+63,12451,Niederlassung Luzern,Pilatusstrasse 48,6003,Luzern
+64,12422,Hauptsitz,Bahnhofstrasse 77,5000,Aarau
+65,12422,Niederlassung Zürich,Bahnhofstrasse 42,8001,Zürich
+66,12360,Hauptsitz,Herrengasse 119,8010,Graz
+67,12865,Hauptsitz,Maria-Theresien-Straße 31,6020,Innsbruck
+68,12358,Hauptsitz,Herrengasse 11,8010,Graz
+69,12417,Hauptsitz,Meir 99,2000,Antwerpen
+70,12417,Niederlassung Mons,Rue de la Chaussée 17,7000,Mons
+71,12395,Hauptsitz,Rue de Fer 71,5000,Namur
+72,12362,Hauptsitz,Rue de la Chaussée 112,7000,Mons
+73,14911,Hauptsitz,92 St Patrick's Street,T12,Cork
+74,14911,Niederlassung Kilkenny,40 High Street,R95,Kilkenny
+75,14156,Hauptsitz,57 Shop Street,H91,Galway
+76,14016,Hauptsitz,29 O'Connell Street,V94,Limerick
+77,14016,Niederlassung Dublin,9 Grafton Street,D02,Dublin
+78,14016,Niederlassung Kilkenny,44 High Street,R95,Kilkenny
+79,14646,Hauptsitz,Nieuwestad 51,8911 CJ,Leeuwarden
+80,12759,Hauptsitz,Grote Houtstraat 117,2011 SJ,Haarlem
+81,12759,Niederlassung Utrecht,Oudegracht 65,3511 AD,Utrecht
+82,12540,Hauptsitz,"Passeig de Gràcia, 116",08007,Barcelona
+83,12557,Hauptsitz,"Calle Alfonso I, 10",50003,Zaragoza
