@@ -1,0 +1,51 @@
+customer_id,name,email_domain,country,active
+12748,Greenhalgh Trading Ltd,greenhalgh-trading.example,United Kingdom,True
+17841,Wexford Gifts Ltd,wexford-gifts.example,United Kingdom,True
+14606,Mallory Gift Wholesale Ltd,mallory-gift-wholesale.example,United Kingdom,True
+15311,Wainwright Home & Gifts Ltd,wainwright-home-and-gifts.example,United Kingdom,True
+13089,Ormsby Gift Wholesale Ltd,ormsby-gift-wholesale.example,United Kingdom,True
+17850,Holloway Home & Gifts Ltd,holloway-home-and-gifts.example,United Kingdom,True
+14527,Cartwright Home & Gifts Ltd,cartwright-home-and-gifts.example,United Kingdom,True
+13798,Radcliffe Interiors Ltd,radcliffe-interiors.example,United Kingdom,True
+15039,Pickering Interiors Ltd,pickering-interiors.example,United Kingdom,True
+16029,Blackwood Trading Ltd,blackwood-trading.example,United Kingdom,True
+18102,Langford Gift Wholesale Ltd,langford-gift-wholesale.example,United Kingdom,True
+15061,Underhill Home & Gifts Ltd,underhill-home-and-gifts.example,United Kingdom,True
+13408,Coverdale Trading Ltd,coverdale-trading.example,United Kingdom,True
+16422,Lockwood Gifts Ltd,lockwood-gifts.example,United Kingdom,True
+17377,Hawthorne Home & Gifts Ltd,hawthorne-home-and-gifts.example,United Kingdom,True
+12921,Yardley Gifts Ltd,yardley-gifts.example,United Kingdom,True
+17243,Ashworth Trading Ltd,ashworth-trading.example,United Kingdom,True
+13767,Sutton Interiors Ltd,sutton-interiors.example,United Kingdom,True
+13694,Ellsworth Trading Ltd,ellsworth-trading.example,United Kingdom,True
+17675,Pemberton Gifts Ltd,pemberton-gifts.example,United Kingdom,True
+14680,Merriweather Home & Gifts Ltd,merriweather-home-and-gifts.example,United Kingdom,True
+15005,Buckland Gift Wholesale Ltd,buckland-gift-wholesale.example,United Kingdom,True
+12971,Fairbanks Trading Ltd,fairbanks-trading.example,United Kingdom,True
+17757,Tilbury Home & Gifts Ltd,tilbury-home-and-gifts.example,United Kingdom,True
+13468,Thornbury Interiors Ltd,thornbury-interiors.example,United Kingdom,True
+12471,Vogt Dekoration GmbH,vogt-dekoration.example,Germany,True
+12621,Hofmeister Dekoration GmbH,hofmeister-dekoration.example,Germany,True
+12720,Kessler Wohnaccessoires GmbH,kessler-wohnaccessoires.example,Germany,True
+12474,Brenner Handel GmbH,brenner-handel.example,Germany,True
+12709,Lindner Wohnaccessoires GmbH,lindner-wohnaccessoires.example,Germany,True
+12682,Chevalier Cadeaux SARL,chevalier-cadeaux.example,France,True
+12681,Rousseau Maison SARL,rousseau-maison.example,France,True
+12437,Marchand Maison SARL,marchand-maison.example,France,True
+12583,Fontaine Maison SARL,fontaine-maison.example,France,True
+13520,Huber Wohnen AG,huber-wohnen.example,Switzerland,True
+12451,Brunner Handel AG,brunner-handel.example,Switzerland,True
+12422,Keller Handel AG,keller-handel.example,Switzerland,True
+12360,Eder Wohnen GmbH,eder-wohnen.example,Austria,True
+12865,Pichler Handel GmbH,pichler-handel.example,Austria,True
+12358,Moser Wohnen GmbH,moser-wohnen.example,Austria,True
+12417,Janssens Interieur BV,janssens-interieur.example,Belgium,True
+12395,Peeters Geschenken BV,peeters-geschenken.example,Belgium,True
+12362,Claes Geschenken BV,claes-geschenken.example,Belgium,True
+14911,Doyle Trading Ltd,doyle-trading.example,Ireland,True
+14156,Brennan Home & Gifts Ltd,brennan-home-and-gifts.example,Ireland,True
+14016,Gallagher Gifts Ltd,gallagher-gifts.example,Ireland,True
+14646,Smit Cadeaus B.V.,smit-cadeaus.example,Netherlands,True
+12759,Bakker Cadeaus B.V.,bakker-cadeaus.example,Netherlands,True
+12540,Navarro Regalos S.L.,navarro-regalos.example,Spain,True
+12557,Ortega Hogar S.L.,ortega-hogar.example,Spain,True
