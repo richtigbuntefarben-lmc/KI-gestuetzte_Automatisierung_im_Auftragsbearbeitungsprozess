@@ -340,7 +340,7 @@ docs/                   # Dokumentation (u. a. architecture.md, interfaces.md)
 data/
 ├── schema.sql          # Datenbankschema (MySQL 8)
 ├── inbox/              # Eingangsordner
-├── archive/            # Originaldokumente
+├── _archive/            # Originaldokumente
 ├── master_data/        # UCI Online Retail II und synthetische Ergänzungen
 └── ground_truth/       # Soll-Ergebnisse der Testbestellungen
 n8n/                    # exportierte Workflows (JSON)
