@@ -169,7 +169,7 @@ Die Werte wurden mit Python (Pandas) direkt aus der Originaldatei ermittelt (Sta
 | Fehlt im Datensatz | Lösung |
 |---|---|
 | Firmennamen, E-Mail-Domains | synthetisch erzeugen, mit reservierter Endung `.example` (z. B. `zipf-gmbh.example`) |
-| Niederlassungen, Lieferadressen | synthetisch erzeugen (`customer_branch`) |
+| Niederlassungen, Lieferadressen | synthetisch erzeugt (`customer_branch`, Postleitzahl und Ort in `postal_area`): 1 bis 3 Standorte je Kunde in Hauptstädten der Bundesländer, Kantone, Provinzen bzw. Regionen des Kundenlandes. Stadt, Straße und Postleitzahl sind echt, die Hausnummern erfunden. Britische und niederländische Postleitzahlen sind vollständig (in den Niederlanden passend zum Hausnummernbereich), für Irland nur der Eircode-Routing-Key, da ein vollständiger Eircode genau ein Gebäude bezeichnet. In Großbritannien zusätzlich große Städte. |
 | Einheiten (Stück, Packung …) | aus der Bezeichnung ableiten oder einheitlich „Stück“ |
 | Kategorie, Farbe, Format | optional aus der Bezeichnung ableiten (z. B. „PINK“, „SMALL“) |
 | Deutsche Artikelbezeichnungen | in den Testbestellungen verwendet (`src/generate_orders.py`); ob sie zusätzlich als Alias (`article_alias`) gespeichert werden, wird beim Bau des Prototyps entschieden |
