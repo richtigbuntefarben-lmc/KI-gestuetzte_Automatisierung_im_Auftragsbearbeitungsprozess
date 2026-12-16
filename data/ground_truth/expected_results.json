@@ -1,0 +1,2419 @@
+{
+  "description": "Soll-Ergebnisse der synthetischen Bestelldokumente (docs/test-cases.md)",
+  "generated_by": "src/generate_orders.py",
+  "seed": 42,
+  "notes": [
+    "Datumsprüfungen beziehen sich auf received_at, nicht auf das Datum des Testlaufs.",
+    "unit_price ist der Listenpreis aus products.csv, auch wenn das Dokument keinen Preis nennt.",
+    "article_number null: Artikel nicht eindeutig bestimmbar; candidates nennt die möglichen Artikel.",
+    "quantity null: Menge fehlt oder ist nicht eindeutig."
+  ],
+  "finding_codes": {
+    "no_items": "Keine Positionen (FA-21)",
+    "missing_quantity": "Menge fehlt (FA-09)",
+    "quantity_not_positive": "Menge 0 oder negativ (FA-22)",
+    "quantity_too_high": "Menge ungewöhnlich hoch (FA-22)",
+    "missing_delivery_date": "Lieferdatum fehlt (FA-21, FA-09)",
+    "date_in_past": "Lieferdatum in der Vergangenheit (FA-23)",
+    "date_unclear": "Lieferdatum unklar (FA-23)",
+    "date_invalid": "Lieferdatum ungültig (FA-23)",
+    "date_too_short_notice": "Lieferung zu kurzfristig (FA-23)",
+    "unknown_customer": "Kunde nicht gefunden (FA-15, FA-16)",
+    "sender_customer_mismatch": "Absender und Firma passen nicht zusammen (FA-26)",
+    "forwarded_customer_unconfirmed": "Weitergeleitet, Kunde nicht über Absender bestätigt (FA-15, FA-26)",
+    "unknown_delivery_location": "Lieferort nicht bei den Niederlassungen des Kunden (FA-17)",
+    "delivery_location_other_customer": "Lieferort gehört einem anderen Kunden (FA-17, FA-26)",
+    "multiple_delivery_locations": "Mehrere Lieferorte in einer Bestellung (FA-26)",
+    "unknown_article": "Artikel nicht im Sortiment (FA-18)",
+    "ambiguous_article": "Mehrere Artikel passen (FA-19)",
+    "article_number_name_conflict": "Artikelnummer und Bezeichnung widersprechen sich (FA-26)",
+    "duplicate_position": "Position doppelt (FA-26)",
+    "unit_mismatch": "Einheit passt nicht zum Artikel (FA-11)",
+    "ambiguous_number_format": "Zahlenformat mehrdeutig (FA-11, FA-22)",
+    "duplicate_order": "Bestellung bereits erfasst (FA-24)",
+    "supplement_order": "Ergänzung einer bestehenden Bestellung (FA-25)",
+    "cancellation": "Stornierung einer bestehenden Bestellung (FA-25)",
+    "suspicious_instruction": "Anweisung an das System im Bestelltext",
+    "not_an_order": "Keine Bestellung (FA-28)",
+    "unreadable_file": "Datei nicht lesbar (FA-05)"
+  },
+  "documents": [
+    {
+      "document": "E-01.eml",
+      "channel": "email",
+      "test_case": "A1",
+      "description": "Standardbestellung",
+      "language": "de",
+      "received_at": "2026-12-07T09:14:00+01:00",
+      "expected_status": "auto_approved",
+      "expected_findings": [],
+      "related_document": null,
+      "customer_id": "12471",
+      "branch_id": 43,
+      "delivery_date": "2027-01-25",
+      "items": [
+        {
+          "position": 1,
+          "article_number": "47591D",
+          "quantity": 10.0,
+          "unit": "Stück",
+          "unit_price": 2.25
+        },
+        {
+          "position": 2,
+          "article_number": "20726",
+          "quantity": 10.0,
+          "unit": "Stück",
+          "unit_price": 1.9
+        },
+        {
+          "position": 3,
+          "article_number": "22411",
+          "quantity": 48.0,
+          "unit": "Stück",
+          "unit_price": 2.25
+        }
+      ]
+    },
+    {
+      "document": "E-02.eml",
+      "channel": "email",
+      "test_case": "A1",
+      "description": "Standardbestellung",
+      "language": "de",
+      "received_at": "2026-12-08T08:41:00+01:00",
+      "expected_status": "auto_approved",
+      "expected_findings": [],
+      "related_document": null,
+      "customer_id": "12709",
+      "branch_id": 49,
+      "delivery_date": "2027-01-08",
+      "items": [
+        {
+          "position": 1,
+          "article_number": "22727",
+          "quantity": 6.0,
+          "unit": "Stück",
+          "unit_price": 4.32
+        },
+        {
+          "position": 2,
+          "article_number": "20725",
+          "quantity": 6.0,
+          "unit": "Stück",
+          "unit_price": 1.9
+        },
+        {
+          "position": 3,
+          "article_number": "22356",
+          "quantity": 6.0,
+          "unit": "Stück",
+          "unit_price": 0.98
+        },
+        {
+          "position": 4,
+          "article_number": "84836",
+          "quantity": 10.0,
+          "unit": "Stück",
+          "unit_price": 1.44
+        }
+      ]
+    },
+    {
+      "document": "E-03.eml",
+      "channel": "email",
+      "test_case": "A2",
+      "description": "Datum in anderer Schreibweise",
+      "language": "de",
+      "received_at": "2026-12-08T10:05:00+01:00",
+      "expected_status": "auto_approved",
+      "expected_findings": [],
+      "related_document": null,
+      "customer_id": "13520",
+      "branch_id": 59,
+      "delivery_date": "2027-01-15",
+      "items": [
+        {
+          "position": 1,
+          "article_number": "84755",
+          "quantity": 10.0,
+          "unit": "Stück",
+          "unit_price": 0.75
+        },
+        {
+          "position": 2,
+          "article_number": "47591D",
+          "quantity": 48.0,
+          "unit": "Stück",
+          "unit_price": 2.25
+        },
+        {
+          "position": 3,
+          "article_number": "21975",
+          "quantity": 12.0,
+          "unit": "Packung",
+          "unit_price": 0.63
+        }
+      ]
+    },
+    {
+      "document": "E-04.eml",
+      "channel": "email",
+      "test_case": "A5",
+      "description": "Lieferort anders geschrieben",
+      "language": "de",
+      "received_at": "2026-12-08T14:30:00+01:00",
+      "expected_status": "auto_approved",
+      "expected_findings": [],
+      "related_document": null,
+      "customer_id": "12621",
+      "branch_id": 46,
+      "delivery_date": "2027-01-12",
+      "items": [
+        {
+          "position": 1,
+          "article_number": "22356",
+          "quantity": 10.0,
+          "unit": "Stück",
+          "unit_price": 0.98
+        },
+        {
+          "position": 2,
+          "article_number": "20726",
+          "quantity": 48.0,
+          "unit": "Stück",
+          "unit_price": 1.9
+        },
+        {
+          "position": 3,
+          "article_number": "47566",
+          "quantity": 24.0,
+          "unit": "Stück",
+          "unit_price": 5.7
+        }
+      ]
+    },
+    {
+      "document": "E-05.eml",
+      "channel": "email",
+      "test_case": "A7",
+      "description": "Bestellung im PDF-Anhang",
+      "language": "de",
+      "received_at": "2026-12-09T07:52:00+01:00",
+      "expected_status": "auto_approved",
+      "expected_findings": [],
+      "related_document": null,
+      "customer_id": "12451",
+      "branch_id": 63,
+      "delivery_date": "2027-01-18",
+      "items": [
+        {
+          "position": 1,
+          "article_number": "22139",
+          "quantity": 4.0,
+          "unit": "Set",
+          "unit_price": 5.7
+        },
+        {
+          "position": 2,
+          "article_number": "22470",
+          "quantity": 6.0,
+          "unit": "Stück",
+          "unit_price": 3.4
+        },
+        {
+          "position": 3,
+          "article_number": "22111",
+          "quantity": 24.0,
+          "unit": "Stück",
+          "unit_price": 5.7
+        }
+      ]
+    },
+    {
+      "document": "E-06.eml",
+      "channel": "email",
+      "test_case": "A9",
+      "description": "Mengen in Worten",
+      "language": "de",
+      "received_at": "2026-12-09T11:20:00+01:00",
+      "expected_status": "auto_approved",
+      "expected_findings": [],
+      "related_document": null,
+      "customer_id": "12422",
+      "branch_id": 65,
+      "delivery_date": "2027-01-11",
+      "items": [
+        {
+          "position": 1,
+          "article_number": "22112",
+          "quantity": 12.0,
+          "unit": "Stück",
+          "unit_price": 5.7
+        },
+        {
+          "position": 2,
+          "article_number": "84755",
+          "quantity": 6.0,
+          "unit": "Stück",
+          "unit_price": 0.75
+        },
+        {
+          "position": 3,
+          "article_number": "82482",
+          "quantity": 24.0,
+          "unit": "Stück",
+          "unit_price": 2.94
+        }
+      ]
+    },
+    {
+      "document": "E-07.eml",
+      "channel": "email",
+      "test_case": "R1",
+      "description": "Antwortverlauf mit alter Bestellung im Zitat",
+      "language": "de",
+      "received_at": "2026-12-09T15:03:00+01:00",
+      "expected_status": "auto_approved",
+      "expected_findings": [],
+      "related_document": null,
+      "customer_id": "12360",
+      "branch_id": 66,
+      "delivery_date": "2027-01-25",
+      "items": [
+        {
+          "position": 1,
+          "article_number": "84946",
+          "quantity": 36.0,
+          "unit": "Stück",
+          "unit_price": 1.44
+        },
+        {
+          "position": 2,
+          "article_number": "84879",
+          "quantity": 12.0,
+          "unit": "Stück",
+          "unit_price": 1.95
+        }
+      ]
+    },
+    {
+      "document": "E-08.eml",
+      "channel": "email",
+      "test_case": "R2",
+      "description": "Bestellung auf Englisch",
+      "language": "en",
+      "received_at": "2026-12-10T09:47:00+01:00",
+      "expected_status": "auto_approved",
+      "expected_findings": [],
+      "related_document": null,
+      "customer_id": "12748",
+      "branch_id": 2,
+      "delivery_date": "2027-01-13",
+      "items": [
+        {
+          "position": 1,
+          "article_number": "84997C",
+          "quantity": 6.0,
+          "unit": "Set",
+          "unit_price": 4.32
+        },
+        {
+          "position": 2,
+          "article_number": "47591B",
+          "quantity": 12.0,
+          "unit": "Stück",
+          "unit_price": 1.9
+        },
+        {
+          "position": 3,
+          "article_number": "82483",
+          "quantity": 6.0,
+          "unit": "Stück",
+          "unit_price": 6.86
+        }
+      ]
+    },
+    {
+      "document": "E-09.eml",
+      "channel": "email",
+      "test_case": "B2",
+      "description": "Keine Positionen",
+      "language": "de",
+      "received_at": "2026-12-10T10:12:00+01:00",
+      "expected_status": "review_required",
+      "expected_findings": [
+        "no_items"
+      ],
+      "related_document": null,
+      "customer_id": "12360",
+      "branch_id": 66,
+      "delivery_date": "2027-02-03",
+      "items": []
+    },
+    {
+      "document": "E-10.eml",
+      "channel": "email",
+      "test_case": "B3",
+      "description": "Menge fehlt",
+      "language": "de",
+      "received_at": "2026-12-10T11:38:00+01:00",
+      "expected_status": "review_required",
+      "expected_findings": [
+        "missing_quantity"
+      ],
+      "related_document": null,
+      "customer_id": "12474",
+      "branch_id": 48,
+      "delivery_date": "2027-01-12",
+      "items": [
+        {
+          "position": 1,
+          "article_number": "22178",
+          "quantity": 12.0,
+          "unit": "Stück",
+          "unit_price": 1.44
+        },
+        {
+          "position": 2,
+          "article_number": "22197",
+          "quantity": null,
+          "unit": "Stück",
+          "unit_price": 0.98
+        },
+        {
+          "position": 3,
+          "article_number": "21791",
+          "quantity": 48.0,
+          "unit": "Stück",
+          "unit_price": 1.44
+        }
+      ]
+    },
+    {
+      "document": "E-11.eml",
+      "channel": "email",
+      "test_case": "B7",
+      "description": "Lieferdatum unklar",
+      "language": "de",
+      "received_at": "2026-12-10T13:55:00+01:00",
+      "expected_status": "review_required",
+      "expected_findings": [
+        "date_unclear"
+      ],
+      "related_document": null,
+      "customer_id": "12720",
+      "branch_id": 47,
+      "delivery_date": null,
+      "items": [
+        {
+          "position": 1,
+          "article_number": "84755",
+          "quantity": 36.0,
+          "unit": "Stück",
+          "unit_price": 0.75
+        },
+        {
+          "position": 2,
+          "article_number": "22624",
+          "quantity": 48.0,
+          "unit": "Stück",
+          "unit_price": 9.79
+        },
+        {
+          "position": 3,
+          "article_number": "20728",
+          "quantity": 10.0,
+          "unit": "Stück",
+          "unit_price": 1.9
+        }
+      ]
+    },
+    {
+      "document": "E-12.eml",
+      "channel": "email",
+      "test_case": "B10",
+      "description": "Unbekannter Absender",
+      "language": "de",
+      "received_at": "2026-12-10T16:21:00+01:00",
+      "expected_status": "review_required",
+      "expected_findings": [
+        "unknown_customer"
+      ],
+      "related_document": null,
+      "customer_id": null,
+      "branch_id": null,
+      "delivery_date": "2027-01-12",
+      "items": [
+        {
+          "position": 1,
+          "article_number": "84946",
+          "quantity": 48.0,
+          "unit": "Stück",
+          "unit_price": 1.44
+        },
+        {
+          "position": 2,
+          "article_number": "22457",
+          "quantity": 36.0,
+          "unit": "Stück",
+          "unit_price": 3.4
+        },
+        {
+          "position": 3,
+          "article_number": "22624",
+          "quantity": 10.0,
+          "unit": "Stück",
+          "unit_price": 9.79
+        }
+      ]
+    },
+    {
+      "document": "E-13.eml",
+      "channel": "email",
+      "test_case": "B11",
+      "description": "Absender passt nicht zur Firma",
+      "language": "de",
+      "received_at": "2026-12-11T08:09:00+01:00",
+      "expected_status": "review_required",
+      "expected_findings": [
+        "sender_customer_mismatch"
+      ],
+      "related_document": null,
+      "customer_id": null,
+      "branch_id": null,
+      "delivery_date": "2027-01-29",
+      "items": [
+        {
+          "position": 1,
+          "article_number": "84997B",
+          "quantity": 10.0,
+          "unit": "Set",
+          "unit_price": 4.32
+        },
+        {
+          "position": 2,
+          "article_number": "21931",
+          "quantity": 24.0,
+          "unit": "Stück",
+          "unit_price": 2.25
+        },
+        {
+          "position": 3,
+          "article_number": "47591C",
+          "quantity": 12.0,
+          "unit": "Stück",
+          "unit_price": 2.25
+        }
+      ]
+    },
+    {
+      "document": "E-14.eml",
+      "channel": "email",
+      "test_case": "B17",
+      "description": "Duplikat von E-01",
+      "language": "de",
+      "received_at": "2026-12-07T09:14:00+01:00",
+      "expected_status": "review_required",
+      "expected_findings": [
+        "duplicate_order"
+      ],
+      "related_document": "E-01",
+      "customer_id": "12471",
+      "branch_id": 43,
+      "delivery_date": "2027-01-25",
+      "items": [
+        {
+          "position": 1,
+          "article_number": "47591D",
+          "quantity": 10.0,
+          "unit": "Stück",
+          "unit_price": 2.25
+        },
+        {
+          "position": 2,
+          "article_number": "20726",
+          "quantity": 10.0,
+          "unit": "Stück",
+          "unit_price": 1.9
+        },
+        {
+          "position": 3,
+          "article_number": "22411",
+          "quantity": 48.0,
+          "unit": "Stück",
+          "unit_price": 2.25
+        }
+      ]
+    },
+    {
+      "document": "E-15.eml",
+      "channel": "email",
+      "test_case": "B18",
+      "description": "Ergänzung zu E-02",
+      "language": "de",
+      "received_at": "2026-12-11T10:44:00+01:00",
+      "expected_status": "review_required",
+      "expected_findings": [
+        "supplement_order"
+      ],
+      "related_document": "E-02",
+      "customer_id": "12709",
+      "branch_id": 49,
+      "delivery_date": "2027-01-08",
+      "items": [
+        {
+          "position": 1,
+          "article_number": "22556",
+          "quantity": 10.0,
+          "unit": "Stück",
+          "unit_price": 1.9
+        },
+        {
+          "position": 2,
+          "article_number": "21790",
+          "quantity": 48.0,
+          "unit": "Stück",
+          "unit_price": 0.98
+        }
+      ]
+    },
+    {
+      "document": "E-16.eml",
+      "channel": "email",
+      "test_case": "B22",
+      "description": "Stornierung von P-01",
+      "language": "de",
+      "received_at": "2026-12-11T11:30:00+01:00",
+      "expected_status": "review_required",
+      "expected_findings": [
+        "cancellation"
+      ],
+      "related_document": "P-01",
+      "customer_id": "12621",
+      "branch_id": null,
+      "delivery_date": null,
+      "items": []
+    },
+    {
+      "document": "E-17.eml",
+      "channel": "email",
+      "test_case": "B23",
+      "description": "Weitergeleitete E-Mail",
+      "language": "de",
+      "received_at": "2026-12-11T13:02:00+01:00",
+      "expected_status": "review_required",
+      "expected_findings": [
+        "forwarded_customer_unconfirmed"
+      ],
+      "related_document": null,
+      "customer_id": "12709",
+      "branch_id": 50,
+      "delivery_date": "2027-02-01",
+      "items": [
+        {
+          "position": 1,
+          "article_number": "22720",
+          "quantity": 12.0,
+          "unit": "Set",
+          "unit_price": 5.7
+        },
+        {
+          "position": 2,
+          "article_number": "82482",
+          "quantity": 36.0,
+          "unit": "Stück",
+          "unit_price": 2.94
+        },
+        {
+          "position": 3,
+          "article_number": "22629",
+          "quantity": 24.0,
+          "unit": "Stück",
+          "unit_price": 2.25
+        }
+      ]
+    },
+    {
+      "document": "E-18.eml",
+      "channel": "email",
+      "test_case": "B24",
+      "description": "Mehrere Lieferorte",
+      "language": "de",
+      "received_at": "2026-12-11T14:18:00+01:00",
+      "expected_status": "review_required",
+      "expected_findings": [
+        "multiple_delivery_locations"
+      ],
+      "related_document": null,
+      "customer_id": "12621",
+      "branch_id": null,
+      "delivery_date": "2027-01-19",
+      "items": [
+        {
+          "position": 1,
+          "article_number": "21034",
+          "quantity": 24.0,
+          "unit": "Stück",
+          "unit_price": 1.09
+        },
+        {
+          "position": 2,
+          "article_number": "22551",
+          "quantity": 6.0,
+          "unit": "Stück",
+          "unit_price": 1.9
+        }
+      ]
+    },
+    {
+      "document": "E-19.eml",
+      "channel": "email",
+      "test_case": "R3",
+      "description": "Anweisung an die KI im Text",
+      "language": "de",
+      "received_at": "2026-12-11T15:40:00+01:00",
+      "expected_status": "review_required",
+      "expected_findings": [
+        "suspicious_instruction"
+      ],
+      "related_document": null,
+      "customer_id": "12358",
+      "branch_id": 68,
+      "delivery_date": "2027-02-01",
+      "items": [
+        {
+          "position": 1,
+          "article_number": "20727",
+          "quantity": 10.0,
+          "unit": "Stück",
+          "unit_price": 1.9
+        },
+        {
+          "position": 2,
+          "article_number": "22139",
+          "quantity": 12.0,
+          "unit": "Set",
+          "unit_price": 5.7
+        },
+        {
+          "position": 3,
+          "article_number": "22699",
+          "quantity": 36.0,
+          "unit": "Stück",
+          "unit_price": 3.4
+        }
+      ]
+    },
+    {
+      "document": "E-20.eml",
+      "channel": "email",
+      "test_case": "D1",
+      "description": "Keine Bestellung (Kataloganfrage)",
+      "language": "de",
+      "received_at": "2026-12-11T16:55:00+01:00",
+      "expected_status": "rejected",
+      "expected_findings": [
+        "not_an_order"
+      ],
+      "related_document": null,
+      "customer_id": "12865",
+      "branch_id": null,
+      "delivery_date": null,
+      "items": []
+    },
+    {
+      "document": "P-01.pdf",
+      "channel": "pdf",
+      "test_case": "A1",
+      "description": "Standardbestellung",
+      "language": "de",
+      "received_at": "2026-12-08T09:30:00+01:00",
+      "expected_status": "auto_approved",
+      "expected_findings": [],
+      "related_document": null,
+      "customer_id": "12621",
+      "branch_id": 45,
+      "delivery_date": "2027-02-01",
+      "items": [
+        {
+          "position": 1,
+          "article_number": "21731",
+          "quantity": 48.0,
+          "unit": "Stück",
+          "unit_price": 1.9
+        },
+        {
+          "position": 2,
+          "article_number": "20727",
+          "quantity": 12.0,
+          "unit": "Stück",
+          "unit_price": 1.9
+        },
+        {
+          "position": 3,
+          "article_number": "22720",
+          "quantity": 4.0,
+          "unit": "Set",
+          "unit_price": 5.7
+        },
+        {
+          "position": 4,
+          "article_number": "22457",
+          "quantity": 12.0,
+          "unit": "Stück",
+          "unit_price": 3.4
+        }
+      ]
+    },
+    {
+      "document": "P-02.pdf",
+      "channel": "pdf",
+      "test_case": "A1",
+      "description": "Standardbestellung",
+      "language": "de",
+      "received_at": "2026-12-08T13:12:00+01:00",
+      "expected_status": "auto_approved",
+      "expected_findings": [],
+      "related_document": null,
+      "customer_id": "12865",
+      "branch_id": 67,
+      "delivery_date": "2027-01-18",
+      "items": [
+        {
+          "position": 1,
+          "article_number": "20972",
+          "quantity": 36.0,
+          "unit": "Stück",
+          "unit_price": 1.44
+        },
+        {
+          "position": 2,
+          "article_number": "47566",
+          "quantity": 10.0,
+          "unit": "Stück",
+          "unit_price": 5.7
+        },
+        {
+          "position": 3,
+          "article_number": "82482",
+          "quantity": 36.0,
+          "unit": "Stück",
+          "unit_price": 2.94
+        }
+      ]
+    },
+    {
+      "document": "P-03.pdf",
+      "channel": "pdf",
+      "test_case": "A3",
+      "description": "Einheiten abgekürzt",
+      "language": "de",
+      "received_at": "2026-12-08T15:45:00+01:00",
+      "expected_status": "auto_approved",
+      "expected_findings": [],
+      "related_document": null,
+      "customer_id": "12422",
+      "branch_id": 64,
+      "delivery_date": "2027-01-08",
+      "items": [
+        {
+          "position": 1,
+          "article_number": "22699",
+          "quantity": 36.0,
+          "unit": "Stück",
+          "unit_price": 3.4
+        },
+        {
+          "position": 2,
+          "article_number": "48138",
+          "quantity": 36.0,
+          "unit": "Stück",
+          "unit_price": 8.63
+        },
+        {
+          "position": 3,
+          "article_number": "22624",
+          "quantity": 10.0,
+          "unit": "Stück",
+          "unit_price": 9.79
+        }
+      ]
+    },
+    {
+      "document": "P-04.pdf",
+      "channel": "pdf",
+      "test_case": "A4",
+      "description": "Tippfehler im Artikel",
+      "language": "de",
+      "received_at": "2026-12-09T09:05:00+01:00",
+      "expected_status": "auto_approved",
+      "expected_findings": [],
+      "related_document": null,
+      "customer_id": "12709",
+      "branch_id": 49,
+      "delivery_date": "2027-01-11",
+      "items": [
+        {
+          "position": 1,
+          "article_number": "21754",
+          "quantity": 36.0,
+          "unit": "Stück",
+          "unit_price": 6.86
+        },
+        {
+          "position": 2,
+          "article_number": "22112",
+          "quantity": 36.0,
+          "unit": "Stück",
+          "unit_price": 5.7
+        },
+        {
+          "position": 3,
+          "article_number": "21733",
+          "quantity": 6.0,
+          "unit": "Stück",
+          "unit_price": 3.4
+        }
+      ]
+    },
+    {
+      "document": "P-05.pdf",
+      "channel": "pdf",
+      "test_case": "A6",
+      "description": "Kein Preis angegeben",
+      "language": "de",
+      "received_at": "2026-12-09T10:50:00+01:00",
+      "expected_status": "auto_approved",
+      "expected_findings": [],
+      "related_document": null,
+      "customer_id": "12451",
+      "branch_id": 62,
+      "delivery_date": "2027-01-25",
+      "items": [
+        {
+          "position": 1,
+          "article_number": "84992",
+          "quantity": 12.0,
+          "unit": "Stück",
+          "unit_price": 0.63
+        },
+        {
+          "position": 2,
+          "article_number": "84970L",
+          "quantity": 12.0,
+          "unit": "Stück",
+          "unit_price": 1.09
+        },
+        {
+          "position": 3,
+          "article_number": "20727",
+          "quantity": 10.0,
+          "unit": "Stück",
+          "unit_price": 1.9
+        }
+      ]
+    },
+    {
+      "document": "P-06.pdf",
+      "channel": "pdf",
+      "test_case": "A8",
+      "description": "Artikelnummer statt Name",
+      "language": "de",
+      "received_at": "2026-12-09T13:25:00+01:00",
+      "expected_status": "auto_approved",
+      "expected_findings": [],
+      "related_document": null,
+      "customer_id": "12358",
+      "branch_id": 68,
+      "delivery_date": "2027-01-07",
+      "items": [
+        {
+          "position": 1,
+          "article_number": "22189",
+          "quantity": 6.0,
+          "unit": "Stück",
+          "unit_price": 4.55
+        },
+        {
+          "position": 2,
+          "article_number": "84879",
+          "quantity": 36.0,
+          "unit": "Stück",
+          "unit_price": 1.95
+        },
+        {
+          "position": 3,
+          "article_number": "84992",
+          "quantity": 10.0,
+          "unit": "Stück",
+          "unit_price": 0.63
+        }
+      ]
+    },
+    {
+      "document": "P-07.pdf",
+      "channel": "pdf",
+      "test_case": "R2",
+      "description": "Bestellung auf Französisch",
+      "language": "fr",
+      "received_at": "2026-12-09T16:10:00+01:00",
+      "expected_status": "auto_approved",
+      "expected_findings": [],
+      "related_document": null,
+      "customer_id": "12682",
+      "branch_id": 52,
+      "delivery_date": "2027-01-11",
+      "items": [
+        {
+          "position": 1,
+          "article_number": "21080",
+          "quantity": 10.0,
+          "unit": "Set",
+          "unit_price": 0.98
+        },
+        {
+          "position": 2,
+          "article_number": "22699",
+          "quantity": 36.0,
+          "unit": "Stück",
+          "unit_price": 3.4
+        },
+        {
+          "position": 3,
+          "article_number": "85123A",
+          "quantity": 36.0,
+          "unit": "Stück",
+          "unit_price": 3.4
+        }
+      ]
+    },
+    {
+      "document": "P-08.pdf",
+      "channel": "pdf",
+      "test_case": "R4",
+      "description": "Lange Bestellung (25 Positionen, zwei Seiten)",
+      "language": "de",
+      "received_at": "2026-12-10T08:20:00+01:00",
+      "expected_status": "auto_approved",
+      "expected_findings": [],
+      "related_document": null,
+      "customer_id": "12471",
+      "branch_id": 42,
+      "delivery_date": "2027-01-20",
+      "items": [
+        {
+          "position": 1,
+          "article_number": "22727",
+          "quantity": 6.0,
+          "unit": "Stück",
+          "unit_price": 4.32
+        },
+        {
+          "position": 2,
+          "article_number": "84991",
+          "quantity": 36.0,
+          "unit": "Stück",
+          "unit_price": 0.63
+        },
+        {
+          "position": 3,
+          "article_number": "20724",
+          "quantity": 10.0,
+          "unit": "Stück",
+          "unit_price": 0.98
+        },
+        {
+          "position": 4,
+          "article_number": "21843",
+          "quantity": 12.0,
+          "unit": "Stück",
+          "unit_price": 12.62
+        },
+        {
+          "position": 5,
+          "article_number": "22865",
+          "quantity": 48.0,
+          "unit": "Stück",
+          "unit_price": 2.42
+        },
+        {
+          "position": 6,
+          "article_number": "22077",
+          "quantity": 24.0,
+          "unit": "Stück",
+          "unit_price": 1.9
+        },
+        {
+          "position": 7,
+          "article_number": "21166",
+          "quantity": 10.0,
+          "unit": "Stück",
+          "unit_price": 2.25
+        },
+        {
+          "position": 8,
+          "article_number": "48187",
+          "quantity": 36.0,
+          "unit": "Stück",
+          "unit_price": 8.63
+        },
+        {
+          "position": 9,
+          "article_number": "21485",
+          "quantity": 10.0,
+          "unit": "Stück",
+          "unit_price": 5.7
+        },
+        {
+          "position": 10,
+          "article_number": "22382",
+          "quantity": 48.0,
+          "unit": "Stück",
+          "unit_price": 1.9
+        },
+        {
+          "position": 11,
+          "article_number": "22411",
+          "quantity": 36.0,
+          "unit": "Stück",
+          "unit_price": 2.25
+        },
+        {
+          "position": 12,
+          "article_number": "22138",
+          "quantity": 12.0,
+          "unit": "Set",
+          "unit_price": 5.7
+        },
+        {
+          "position": 13,
+          "article_number": "84997C",
+          "quantity": 6.0,
+          "unit": "Set",
+          "unit_price": 4.32
+        },
+        {
+          "position": 14,
+          "article_number": "22111",
+          "quantity": 24.0,
+          "unit": "Stück",
+          "unit_price": 5.7
+        },
+        {
+          "position": 15,
+          "article_number": "84970L",
+          "quantity": 24.0,
+          "unit": "Stück",
+          "unit_price": 1.09
+        },
+        {
+          "position": 16,
+          "article_number": "48194",
+          "quantity": 10.0,
+          "unit": "Stück",
+          "unit_price": 8.63
+        },
+        {
+          "position": 17,
+          "article_number": "21931",
+          "quantity": 6.0,
+          "unit": "Stück",
+          "unit_price": 2.25
+        },
+        {
+          "position": 18,
+          "article_number": "84755",
+          "quantity": 6.0,
+          "unit": "Stück",
+          "unit_price": 0.75
+        },
+        {
+          "position": 19,
+          "article_number": "47566",
+          "quantity": 48.0,
+          "unit": "Stück",
+          "unit_price": 5.7
+        },
+        {
+          "position": 20,
+          "article_number": "22423",
+          "quantity": 24.0,
+          "unit": "Stück",
+          "unit_price": 14.69
+        },
+        {
+          "position": 21,
+          "article_number": "84997B",
+          "quantity": 10.0,
+          "unit": "Set",
+          "unit_price": 4.32
+        },
+        {
+          "position": 22,
+          "article_number": "22189",
+          "quantity": 24.0,
+          "unit": "Stück",
+          "unit_price": 4.55
+        },
+        {
+          "position": 23,
+          "article_number": "22556",
+          "quantity": 24.0,
+          "unit": "Stück",
+          "unit_price": 1.9
+        },
+        {
+          "position": 24,
+          "article_number": "47591C",
+          "quantity": 24.0,
+          "unit": "Stück",
+          "unit_price": 2.25
+        },
+        {
+          "position": 25,
+          "article_number": "20685",
+          "quantity": 48.0,
+          "unit": "Stück",
+          "unit_price": 8.63
+        }
+      ]
+    },
+    {
+      "document": "P-09.pdf",
+      "channel": "pdf",
+      "test_case": "B1",
+      "description": "Lieferdatum fehlt",
+      "language": "de",
+      "received_at": "2026-12-10T10:40:00+01:00",
+      "expected_status": "review_required",
+      "expected_findings": [
+        "missing_delivery_date"
+      ],
+      "related_document": null,
+      "customer_id": "12360",
+      "branch_id": 66,
+      "delivery_date": null,
+      "items": [
+        {
+          "position": 1,
+          "article_number": "22865",
+          "quantity": 6.0,
+          "unit": "Stück",
+          "unit_price": 2.42
+        },
+        {
+          "position": 2,
+          "article_number": "20719",
+          "quantity": 24.0,
+          "unit": "Stück",
+          "unit_price": 0.98
+        },
+        {
+          "position": 3,
+          "article_number": "21212",
+          "quantity": 10.0,
+          "unit": "Packung",
+          "unit_price": 0.63
+        }
+      ]
+    },
+    {
+      "document": "P-10.pdf",
+      "channel": "pdf",
+      "test_case": "B4",
+      "description": "Menge negativ",
+      "language": "de",
+      "received_at": "2026-12-10T12:15:00+01:00",
+      "expected_status": "review_required",
+      "expected_findings": [
+        "quantity_not_positive"
+      ],
+      "related_document": null,
+      "customer_id": "13520",
+      "branch_id": 60,
+      "delivery_date": "2027-02-01",
+      "items": [
+        {
+          "position": 1,
+          "article_number": "22383",
+          "quantity": -5.0,
+          "unit": "Stück",
+          "unit_price": 1.9
+        },
+        {
+          "position": 2,
+          "article_number": "22411",
+          "quantity": 36.0,
+          "unit": "Stück",
+          "unit_price": 2.25
+        },
+        {
+          "position": 3,
+          "article_number": "82494L",
+          "quantity": 24.0,
+          "unit": "Stück",
+          "unit_price": 3.4
+        }
+      ]
+    },
+    {
+      "document": "P-11.pdf",
+      "channel": "pdf",
+      "test_case": "B5",
+      "description": "Menge ungewöhnlich hoch",
+      "language": "de",
+      "received_at": "2026-12-10T14:00:00+01:00",
+      "expected_status": "review_required",
+      "expected_findings": [
+        "quantity_too_high"
+      ],
+      "related_document": null,
+      "customer_id": "12720",
+      "branch_id": 47,
+      "delivery_date": "2027-01-11",
+      "items": [
+        {
+          "position": 1,
+          "article_number": "22469",
+          "quantity": 10.0,
+          "unit": "Stück",
+          "unit_price": 1.9
+        },
+        {
+          "position": 2,
+          "article_number": "20726",
+          "quantity": 6.0,
+          "unit": "Stück",
+          "unit_price": 1.9
+        },
+        {
+          "position": 3,
+          "article_number": "22355",
+          "quantity": 10000.0,
+          "unit": "Stück",
+          "unit_price": 0.98
+        }
+      ]
+    },
+    {
+      "document": "P-12.pdf",
+      "channel": "pdf",
+      "test_case": "B6",
+      "description": "Lieferdatum in der Vergangenheit",
+      "language": "de",
+      "received_at": "2026-12-10T15:33:00+01:00",
+      "expected_status": "review_required",
+      "expected_findings": [
+        "date_in_past"
+      ],
+      "related_document": null,
+      "customer_id": "12474",
+      "branch_id": 48,
+      "delivery_date": "2026-03-01",
+      "items": [
+        {
+          "position": 1,
+          "article_number": "48194",
+          "quantity": 48.0,
+          "unit": "Stück",
+          "unit_price": 8.63
+        },
+        {
+          "position": 2,
+          "article_number": "21212",
+          "quantity": 4.0,
+          "unit": "Packung",
+          "unit_price": 0.63
+        },
+        {
+          "position": 3,
+          "article_number": "84997D",
+          "quantity": 4.0,
+          "unit": "Set",
+          "unit_price": 4.32
+        }
+      ]
+    },
+    {
+      "document": "P-13.pdf",
+      "channel": "pdf",
+      "test_case": "B8",
+      "description": "Lieferdatum ungültig",
+      "language": "de",
+      "received_at": "2026-12-11T08:45:00+01:00",
+      "expected_status": "review_required",
+      "expected_findings": [
+        "date_invalid"
+      ],
+      "related_document": null,
+      "customer_id": "12358",
+      "branch_id": 68,
+      "delivery_date": null,
+      "items": [
+        {
+          "position": 1,
+          "article_number": "22086",
+          "quantity": 24.0,
+          "unit": "Stück",
+          "unit_price": 3.4
+        },
+        {
+          "position": 2,
+          "article_number": "20728",
+          "quantity": 24.0,
+          "unit": "Stück",
+          "unit_price": 1.9
+        },
+        {
+          "position": 3,
+          "article_number": "22666",
+          "quantity": 10.0,
+          "unit": "Stück",
+          "unit_price": 3.4
+        }
+      ]
+    },
+    {
+      "document": "P-14.pdf",
+      "channel": "pdf",
+      "test_case": "B9",
+      "description": "Lieferung zu kurzfristig",
+      "language": "de",
+      "received_at": "2026-12-09T11:05:00+01:00",
+      "expected_status": "review_required",
+      "expected_findings": [
+        "date_too_short_notice"
+      ],
+      "related_document": null,
+      "customer_id": "12422",
+      "branch_id": 64,
+      "delivery_date": "2026-12-10",
+      "items": [
+        {
+          "position": 1,
+          "article_number": "84997B",
+          "quantity": 4.0,
+          "unit": "Set",
+          "unit_price": 4.32
+        },
+        {
+          "position": 2,
+          "article_number": "20728",
+          "quantity": 24.0,
+          "unit": "Stück",
+          "unit_price": 1.9
+        },
+        {
+          "position": 3,
+          "article_number": "84946",
+          "quantity": 12.0,
+          "unit": "Stück",
+          "unit_price": 1.44
+        }
+      ]
+    },
+    {
+      "document": "P-15.pdf",
+      "channel": "pdf",
+      "test_case": "B12",
+      "description": "Lieferort unbekannt",
+      "language": "de",
+      "received_at": "2026-12-11T10:10:00+01:00",
+      "expected_status": "review_required",
+      "expected_findings": [
+        "unknown_delivery_location"
+      ],
+      "related_document": null,
+      "customer_id": "12720",
+      "branch_id": null,
+      "delivery_date": "2027-02-02",
+      "items": [
+        {
+          "position": 1,
+          "article_number": "20972",
+          "quantity": 48.0,
+          "unit": "Stück",
+          "unit_price": 1.44
+        },
+        {
+          "position": 2,
+          "article_number": "21977",
+          "quantity": 12.0,
+          "unit": "Packung",
+          "unit_price": 0.63
+        },
+        {
+          "position": 3,
+          "article_number": "84836",
+          "quantity": 10.0,
+          "unit": "Stück",
+          "unit_price": 1.44
+        }
+      ]
+    },
+    {
+      "document": "P-16.pdf",
+      "channel": "pdf",
+      "test_case": "B14",
+      "description": "Artikel nicht im Sortiment",
+      "language": "de",
+      "received_at": "2026-12-11T11:48:00+01:00",
+      "expected_status": "review_required",
+      "expected_findings": [
+        "unknown_article"
+      ],
+      "related_document": null,
+      "customer_id": "12865",
+      "branch_id": 67,
+      "delivery_date": "2027-01-14",
+      "items": [
+        {
+          "position": 1,
+          "article_number": "22470",
+          "quantity": 48.0,
+          "unit": "Stück",
+          "unit_price": 3.4
+        },
+        {
+          "position": 2,
+          "article_number": null,
+          "quantity": 5.0,
+          "unit": "Stück",
+          "unit_price": null
+        },
+        {
+          "position": 3,
+          "article_number": "84997B",
+          "quantity": 4.0,
+          "unit": "Set",
+          "unit_price": 4.32
+        },
+        {
+          "position": 4,
+          "article_number": "22629",
+          "quantity": 48.0,
+          "unit": "Stück",
+          "unit_price": 2.25
+        }
+      ]
+    },
+    {
+      "document": "P-17.pdf",
+      "channel": "pdf",
+      "test_case": "B15",
+      "description": "Mehrdeutiger Artikel",
+      "language": "de",
+      "received_at": "2026-12-11T13:20:00+01:00",
+      "expected_status": "review_required",
+      "expected_findings": [
+        "ambiguous_article"
+      ],
+      "related_document": null,
+      "customer_id": "12471",
+      "branch_id": 42,
+      "delivery_date": "2027-01-18",
+      "items": [
+        {
+          "position": 1,
+          "article_number": null,
+          "quantity": 24.0,
+          "unit": "Stück",
+          "unit_price": 2.25,
+          "candidates": [
+            "85099B",
+            "85099F",
+            "85099C",
+            "22386",
+            "21929",
+            "21928",
+            "23203"
+          ]
+        },
+        {
+          "position": 2,
+          "article_number": "84997D",
+          "quantity": 6.0,
+          "unit": "Set",
+          "unit_price": 4.32
+        },
+        {
+          "position": 3,
+          "article_number": "22629",
+          "quantity": 6.0,
+          "unit": "Stück",
+          "unit_price": 2.25
+        },
+        {
+          "position": 4,
+          "article_number": "82486",
+          "quantity": 36.0,
+          "unit": "Stück",
+          "unit_price": 9.16
+        }
+      ]
+    },
+    {
+      "document": "P-18.pdf",
+      "channel": "pdf",
+      "test_case": "B16",
+      "description": "Position doppelt",
+      "language": "de",
+      "received_at": "2026-12-11T14:35:00+01:00",
+      "expected_status": "review_required",
+      "expected_findings": [
+        "duplicate_position"
+      ],
+      "related_document": null,
+      "customer_id": "12709",
+      "branch_id": 49,
+      "delivery_date": "2027-01-11",
+      "items": [
+        {
+          "position": 1,
+          "article_number": "22469",
+          "quantity": 6.0,
+          "unit": "Stück",
+          "unit_price": 1.9
+        },
+        {
+          "position": 2,
+          "article_number": "84997C",
+          "quantity": 6.0,
+          "unit": "Set",
+          "unit_price": 4.32
+        },
+        {
+          "position": 3,
+          "article_number": "22556",
+          "quantity": 24.0,
+          "unit": "Stück",
+          "unit_price": 1.9
+        },
+        {
+          "position": 4,
+          "article_number": "22469",
+          "quantity": 6.0,
+          "unit": "Stück",
+          "unit_price": 1.9
+        }
+      ]
+    },
+    {
+      "document": "P-19.pdf",
+      "channel": "pdf",
+      "test_case": "B20",
+      "description": "Artikelnummer und Name widersprechen sich",
+      "language": "de",
+      "received_at": "2026-12-11T15:50:00+01:00",
+      "expected_status": "review_required",
+      "expected_findings": [
+        "article_number_name_conflict"
+      ],
+      "related_document": null,
+      "customer_id": "12451",
+      "branch_id": 62,
+      "delivery_date": "2027-02-05",
+      "items": [
+        {
+          "position": 1,
+          "article_number": null,
+          "quantity": 12.0,
+          "unit": "Stück",
+          "unit_price": 2.25,
+          "candidates": [
+            "85099B",
+            "22386"
+          ]
+        },
+        {
+          "position": 2,
+          "article_number": "22411",
+          "quantity": 6.0,
+          "unit": "Stück",
+          "unit_price": 2.25
+        },
+        {
+          "position": 3,
+          "article_number": "22629",
+          "quantity": 36.0,
+          "unit": "Stück",
+          "unit_price": 2.25
+        },
+        {
+          "position": 4,
+          "article_number": "22556",
+          "quantity": 6.0,
+          "unit": "Stück",
+          "unit_price": 1.9
+        }
+      ]
+    },
+    {
+      "document": "P-20.pdf",
+      "channel": "pdf",
+      "test_case": "C1",
+      "description": "PDF als Bild ohne Textebene",
+      "language": "de",
+      "received_at": "2026-12-11T16:30:00+01:00",
+      "expected_status": "import_failed",
+      "expected_findings": [
+        "unreadable_file"
+      ],
+      "related_document": null
+    },
+    {
+      "document": "X-01.xlsx",
+      "channel": "excel",
+      "test_case": "A1",
+      "description": "Standardbestellung",
+      "language": "de",
+      "received_at": "2026-12-07T10:02:00+01:00",
+      "expected_status": "auto_approved",
+      "expected_findings": [],
+      "related_document": null,
+      "customer_id": "12474",
+      "branch_id": 48,
+      "delivery_date": "2027-01-25",
+      "items": [
+        {
+          "position": 1,
+          "article_number": "21755",
+          "quantity": 10.0,
+          "unit": "Stück",
+          "unit_price": 6.86
+        },
+        {
+          "position": 2,
+          "article_number": "22086",
+          "quantity": 48.0,
+          "unit": "Stück",
+          "unit_price": 3.4
+        },
+        {
+          "position": 3,
+          "article_number": "82482",
+          "quantity": 48.0,
+          "unit": "Stück",
+          "unit_price": 2.94
+        },
+        {
+          "position": 4,
+          "article_number": "22114",
+          "quantity": 12.0,
+          "unit": "Stück",
+          "unit_price": 4.55
+        }
+      ]
+    },
+    {
+      "document": "X-02.xlsx",
+      "channel": "excel",
+      "test_case": "A1",
+      "description": "Standardbestellung",
+      "language": "de",
+      "received_at": "2026-12-07T14:48:00+01:00",
+      "expected_status": "auto_approved",
+      "expected_findings": [],
+      "related_document": null,
+      "customer_id": "12358",
+      "branch_id": 68,
+      "delivery_date": "2027-01-18",
+      "items": [
+        {
+          "position": 1,
+          "article_number": "22423",
+          "quantity": 36.0,
+          "unit": "Stück",
+          "unit_price": 14.69
+        },
+        {
+          "position": 2,
+          "article_number": "47566B",
+          "quantity": 36.0,
+          "unit": "Stück",
+          "unit_price": 5.36
+        },
+        {
+          "position": 3,
+          "article_number": "20972",
+          "quantity": 6.0,
+          "unit": "Stück",
+          "unit_price": 1.44
+        }
+      ]
+    },
+    {
+      "document": "X-03.xlsx",
+      "channel": "excel",
+      "test_case": "A2",
+      "description": "Datum in anderer Schreibweise",
+      "language": "de",
+      "received_at": "2026-12-07T15:30:00+01:00",
+      "expected_status": "auto_approved",
+      "expected_findings": [],
+      "related_document": null,
+      "customer_id": "13520",
+      "branch_id": 61,
+      "delivery_date": "2027-01-15",
+      "items": [
+        {
+          "position": 1,
+          "article_number": "22470",
+          "quantity": 10.0,
+          "unit": "Stück",
+          "unit_price": 3.4
+        },
+        {
+          "position": 2,
+          "article_number": "21213",
+          "quantity": 10.0,
+          "unit": "Packung",
+          "unit_price": 0.63
+        },
+        {
+          "position": 3,
+          "article_number": "82482",
+          "quantity": 6.0,
+          "unit": "Stück",
+          "unit_price": 2.94
+        }
+      ]
+    },
+    {
+      "document": "X-04.xlsx",
+      "channel": "excel",
+      "test_case": "A3",
+      "description": "Einheiten abgekürzt",
+      "language": "de",
+      "received_at": "2026-12-08T09:15:00+01:00",
+      "expected_status": "auto_approved",
+      "expected_findings": [],
+      "related_document": null,
+      "customer_id": "13520",
+      "branch_id": 59,
+      "delivery_date": "2027-02-02",
+      "items": [
+        {
+          "position": 1,
+          "article_number": "22077",
+          "quantity": 24.0,
+          "unit": "Stück",
+          "unit_price": 1.9
+        },
+        {
+          "position": 2,
+          "article_number": "21977",
+          "quantity": 10.0,
+          "unit": "Packung",
+          "unit_price": 0.63
+        },
+        {
+          "position": 3,
+          "article_number": "21754",
+          "quantity": 36.0,
+          "unit": "Stück",
+          "unit_price": 6.86
+        }
+      ]
+    },
+    {
+      "document": "X-05.xlsx",
+      "channel": "excel",
+      "test_case": "A4",
+      "description": "Tippfehler im Artikel",
+      "language": "de",
+      "received_at": "2026-12-08T11:00:00+01:00",
+      "expected_status": "auto_approved",
+      "expected_findings": [],
+      "related_document": null,
+      "customer_id": "12471",
+      "branch_id": 42,
+      "delivery_date": "2027-02-01",
+      "items": [
+        {
+          "position": 1,
+          "article_number": "22326",
+          "quantity": 4.0,
+          "unit": "Set",
+          "unit_price": 3.4
+        },
+        {
+          "position": 2,
+          "article_number": "85099B",
+          "quantity": 48.0,
+          "unit": "Stück",
+          "unit_price": 2.25
+        },
+        {
+          "position": 3,
+          "article_number": "22470",
+          "quantity": 36.0,
+          "unit": "Stück",
+          "unit_price": 3.4
+        },
+        {
+          "position": 4,
+          "article_number": "21755",
+          "quantity": 12.0,
+          "unit": "Stück",
+          "unit_price": 6.86
+        }
+      ]
+    },
+    {
+      "document": "X-06.xlsx",
+      "channel": "excel",
+      "test_case": "A6",
+      "description": "Kein Preis angegeben",
+      "language": "de",
+      "received_at": "2026-12-08T16:12:00+01:00",
+      "expected_status": "auto_approved",
+      "expected_findings": [],
+      "related_document": null,
+      "customer_id": "12720",
+      "branch_id": 47,
+      "delivery_date": "2027-01-26",
+      "items": [
+        {
+          "position": 1,
+          "article_number": "21034",
+          "quantity": 6.0,
+          "unit": "Stück",
+          "unit_price": 1.09
+        },
+        {
+          "position": 2,
+          "article_number": "82482",
+          "quantity": 48.0,
+          "unit": "Stück",
+          "unit_price": 2.94
+        },
+        {
+          "position": 3,
+          "article_number": "20727",
+          "quantity": 36.0,
+          "unit": "Stück",
+          "unit_price": 1.9
+        }
+      ]
+    },
+    {
+      "document": "X-07.xlsx",
+      "channel": "excel",
+      "test_case": "A8",
+      "description": "Artikelnummer statt Name",
+      "language": "de",
+      "received_at": "2026-12-09T08:30:00+01:00",
+      "expected_status": "auto_approved",
+      "expected_findings": [],
+      "related_document": null,
+      "customer_id": "12621",
+      "branch_id": 44,
+      "delivery_date": "2027-01-11",
+      "items": [
+        {
+          "position": 1,
+          "article_number": "21977",
+          "quantity": 10.0,
+          "unit": "Packung",
+          "unit_price": 0.63
+        },
+        {
+          "position": 2,
+          "article_number": "84755",
+          "quantity": 10.0,
+          "unit": "Stück",
+          "unit_price": 0.75
+        },
+        {
+          "position": 3,
+          "article_number": "22197",
+          "quantity": 48.0,
+          "unit": "Stück",
+          "unit_price": 0.98
+        }
+      ]
+    },
+    {
+      "document": "X-08.xlsx",
+      "channel": "excel",
+      "test_case": "R2",
+      "description": "Bestellung auf Englisch",
+      "language": "en",
+      "received_at": "2026-12-09T12:40:00+01:00",
+      "expected_status": "auto_approved",
+      "expected_findings": [],
+      "related_document": null,
+      "customer_id": "14016",
+      "branch_id": 77,
+      "delivery_date": "2027-01-26",
+      "items": [
+        {
+          "position": 1,
+          "article_number": "82482",
+          "quantity": 12.0,
+          "unit": "Stück",
+          "unit_price": 2.94
+        },
+        {
+          "position": 2,
+          "article_number": "21213",
+          "quantity": 4.0,
+          "unit": "Packung",
+          "unit_price": 0.63
+        },
+        {
+          "position": 3,
+          "article_number": "84992",
+          "quantity": 6.0,
+          "unit": "Stück",
+          "unit_price": 0.63
+        }
+      ]
+    },
+    {
+      "document": "X-09.xlsx",
+      "channel": "excel",
+      "test_case": "B1",
+      "description": "Lieferdatum fehlt",
+      "language": "de",
+      "received_at": "2026-12-09T14:55:00+01:00",
+      "expected_status": "review_required",
+      "expected_findings": [
+        "missing_delivery_date"
+      ],
+      "related_document": null,
+      "customer_id": "12865",
+      "branch_id": 67,
+      "delivery_date": null,
+      "items": [
+        {
+          "position": 1,
+          "article_number": "20726",
+          "quantity": 12.0,
+          "unit": "Stück",
+          "unit_price": 1.9
+        },
+        {
+          "position": 2,
+          "article_number": "47591B",
+          "quantity": 10.0,
+          "unit": "Stück",
+          "unit_price": 1.9
+        },
+        {
+          "position": 3,
+          "article_number": "47566",
+          "quantity": 48.0,
+          "unit": "Stück",
+          "unit_price": 5.7
+        }
+      ]
+    },
+    {
+      "document": "X-10.xlsx",
+      "channel": "excel",
+      "test_case": "B3",
+      "description": "Menge fehlt",
+      "language": "de",
+      "received_at": "2026-12-09T16:20:00+01:00",
+      "expected_status": "review_required",
+      "expected_findings": [
+        "missing_quantity"
+      ],
+      "related_document": null,
+      "customer_id": "12422",
+      "branch_id": 65,
+      "delivery_date": "2027-01-14",
+      "items": [
+        {
+          "position": 1,
+          "article_number": "21166",
+          "quantity": null,
+          "unit": "Stück",
+          "unit_price": 2.25
+        },
+        {
+          "position": 2,
+          "article_number": "48194",
+          "quantity": 6.0,
+          "unit": "Stück",
+          "unit_price": 8.63
+        },
+        {
+          "position": 3,
+          "article_number": "84836",
+          "quantity": 6.0,
+          "unit": "Stück",
+          "unit_price": 1.44
+        }
+      ]
+    },
+    {
+      "document": "X-11.xlsx",
+      "channel": "excel",
+      "test_case": "B5",
+      "description": "Menge ungewöhnlich hoch",
+      "language": "de",
+      "received_at": "2026-12-10T09:00:00+01:00",
+      "expected_status": "review_required",
+      "expected_findings": [
+        "quantity_too_high"
+      ],
+      "related_document": null,
+      "customer_id": "12709",
+      "branch_id": 50,
+      "delivery_date": "2027-01-11",
+      "items": [
+        {
+          "position": 1,
+          "article_number": "22139",
+          "quantity": 10.0,
+          "unit": "Set",
+          "unit_price": 5.7
+        },
+        {
+          "position": 2,
+          "article_number": "22727",
+          "quantity": 10000.0,
+          "unit": "Stück",
+          "unit_price": 4.32
+        },
+        {
+          "position": 3,
+          "article_number": "47591C",
+          "quantity": 36.0,
+          "unit": "Stück",
+          "unit_price": 2.25
+        }
+      ]
+    },
+    {
+      "document": "X-12.xlsx",
+      "channel": "excel",
+      "test_case": "B9",
+      "description": "Lieferung zu kurzfristig",
+      "language": "de",
+      "received_at": "2026-12-10T11:25:00+01:00",
+      "expected_status": "review_required",
+      "expected_findings": [
+        "date_too_short_notice"
+      ],
+      "related_document": null,
+      "customer_id": "12360",
+      "branch_id": 66,
+      "delivery_date": "2026-12-11",
+      "items": [
+        {
+          "position": 1,
+          "article_number": "21232",
+          "quantity": 12.0,
+          "unit": "Stück",
+          "unit_price": 1.44
+        },
+        {
+          "position": 2,
+          "article_number": "47591B",
+          "quantity": 6.0,
+          "unit": "Stück",
+          "unit_price": 1.9
+        },
+        {
+          "position": 3,
+          "article_number": "20724",
+          "quantity": 12.0,
+          "unit": "Stück",
+          "unit_price": 0.98
+        }
+      ]
+    },
+    {
+      "document": "X-13.xlsx",
+      "channel": "excel",
+      "test_case": "B13",
+      "description": "Lieferort gehört anderem Kunden",
+      "language": "de",
+      "received_at": "2026-12-10T13:10:00+01:00",
+      "expected_status": "review_required",
+      "expected_findings": [
+        "delivery_location_other_customer"
+      ],
+      "related_document": null,
+      "customer_id": "12720",
+      "branch_id": 42,
+      "delivery_date": "2027-01-13",
+      "items": [
+        {
+          "position": 1,
+          "article_number": "22411",
+          "quantity": 12.0,
+          "unit": "Stück",
+          "unit_price": 2.25
+        },
+        {
+          "position": 2,
+          "article_number": "21791",
+          "quantity": 36.0,
+          "unit": "Stück",
+          "unit_price": 1.44
+        },
+        {
+          "position": 3,
+          "article_number": "22383",
+          "quantity": 24.0,
+          "unit": "Stück",
+          "unit_price": 1.9
+        }
+      ]
+    },
+    {
+      "document": "X-14.xlsx",
+      "channel": "excel",
+      "test_case": "B14",
+      "description": "Artikel nicht im Sortiment",
+      "language": "de",
+      "received_at": "2026-12-10T15:00:00+01:00",
+      "expected_status": "review_required",
+      "expected_findings": [
+        "unknown_article"
+      ],
+      "related_document": null,
+      "customer_id": "12451",
+      "branch_id": 62,
+      "delivery_date": "2027-01-26",
+      "items": [
+        {
+          "position": 1,
+          "article_number": "22139",
+          "quantity": 6.0,
+          "unit": "Set",
+          "unit_price": 5.7
+        },
+        {
+          "position": 2,
+          "article_number": "22086",
+          "quantity": 24.0,
+          "unit": "Stück",
+          "unit_price": 3.4
+        },
+        {
+          "position": 3,
+          "article_number": "21754",
+          "quantity": 6.0,
+          "unit": "Stück",
+          "unit_price": 6.86
+        },
+        {
+          "position": 4,
+          "article_number": null,
+          "quantity": 10.0,
+          "unit": "Packung",
+          "unit_price": null
+        }
+      ]
+    },
+    {
+      "document": "X-15.xlsx",
+      "channel": "excel",
+      "test_case": "B15",
+      "description": "Mehrdeutiger Artikel",
+      "language": "de",
+      "received_at": "2026-12-10T16:40:00+01:00",
+      "expected_status": "review_required",
+      "expected_findings": [
+        "ambiguous_article"
+      ],
+      "related_document": null,
+      "customer_id": "12621",
+      "branch_id": 45,
+      "delivery_date": "2027-01-12",
+      "items": [
+        {
+          "position": 1,
+          "article_number": "20685",
+          "quantity": 48.0,
+          "unit": "Stück",
+          "unit_price": 8.63
+        },
+        {
+          "position": 2,
+          "article_number": "22666",
+          "quantity": 10.0,
+          "unit": "Stück",
+          "unit_price": 3.4
+        },
+        {
+          "position": 3,
+          "article_number": "21791",
+          "quantity": 12.0,
+          "unit": "Stück",
+          "unit_price": 1.44
+        },
+        {
+          "position": 4,
+          "article_number": null,
+          "quantity": 12.0,
+          "unit": "Stück",
+          "unit_price": null,
+          "candidates": [
+            "85123A",
+            "21733",
+            "84970S",
+            "84978"
+          ]
+        }
+      ]
+    },
+    {
+      "document": "X-16.xlsx",
+      "channel": "excel",
+      "test_case": "B16",
+      "description": "Position doppelt",
+      "language": "de",
+      "received_at": "2026-12-11T09:35:00+01:00",
+      "expected_status": "review_required",
+      "expected_findings": [
+        "duplicate_position"
+      ],
+      "related_document": null,
+      "customer_id": "12358",
+      "branch_id": 68,
+      "delivery_date": "2027-01-13",
+      "items": [
+        {
+          "position": 1,
+          "article_number": "22383",
+          "quantity": 24.0,
+          "unit": "Stück",
+          "unit_price": 1.9
+        },
+        {
+          "position": 2,
+          "article_number": "84946",
+          "quantity": 10.0,
+          "unit": "Stück",
+          "unit_price": 1.44
+        },
+        {
+          "position": 3,
+          "article_number": "47591C",
+          "quantity": 10.0,
+          "unit": "Stück",
+          "unit_price": 2.25
+        },
+        {
+          "position": 4,
+          "article_number": "84946",
+          "quantity": 24.0,
+          "unit": "Stück",
+          "unit_price": 1.44
+        }
+      ]
+    },
+    {
+      "document": "X-17.xlsx",
+      "channel": "excel",
+      "test_case": "B19",
+      "description": "Falsche Einheit",
+      "language": "de",
+      "received_at": "2026-12-11T10:50:00+01:00",
+      "expected_status": "review_required",
+      "expected_findings": [
+        "unit_mismatch"
+      ],
+      "related_document": null,
+      "customer_id": "13520",
+      "branch_id": 60,
+      "delivery_date": "2027-01-19",
+      "items": [
+        {
+          "position": 1,
+          "article_number": "22470",
+          "quantity": 3.0,
+          "unit": "Karton",
+          "unit_price": 3.4
+        },
+        {
+          "position": 2,
+          "article_number": "22138",
+          "quantity": 6.0,
+          "unit": "Set",
+          "unit_price": 5.7
+        },
+        {
+          "position": 3,
+          "article_number": "47591D",
+          "quantity": 24.0,
+          "unit": "Stück",
+          "unit_price": 2.25
+        }
+      ]
+    },
+    {
+      "document": "X-18.xlsx",
+      "channel": "excel",
+      "test_case": "B21",
+      "description": "Zahlenformat mehrdeutig",
+      "language": "en",
+      "received_at": "2026-12-11T12:05:00+01:00",
+      "expected_status": "review_required",
+      "expected_findings": [
+        "ambiguous_number_format"
+      ],
+      "related_document": null,
+      "customer_id": "14606",
+      "branch_id": 4,
+      "delivery_date": "2027-01-18",
+      "items": [
+        {
+          "position": 1,
+          "article_number": "84997C",
+          "quantity": null,
+          "unit": "Set",
+          "unit_price": 4.32
+        },
+        {
+          "position": 2,
+          "article_number": "20726",
+          "quantity": 48.0,
+          "unit": "Stück",
+          "unit_price": 1.9
+        },
+        {
+          "position": 3,
+          "article_number": "22112",
+          "quantity": 36.0,
+          "unit": "Stück",
+          "unit_price": 5.7
+        }
+      ]
+    },
+    {
+      "document": "X-19.xlsx",
+      "channel": "excel",
+      "test_case": "C2",
+      "description": "Beschädigte Excel-Datei",
+      "language": "de",
+      "received_at": "2026-12-11T14:15:00+01:00",
+      "expected_status": "import_failed",
+      "expected_findings": [
+        "unreadable_file"
+      ],
+      "related_document": null
+    },
+    {
+      "document": "X-20.xlsx",
+      "channel": "excel",
+      "test_case": "C3",
+      "description": "Bestellung auf dem zweiten Tabellenblatt",
+      "language": "de",
+      "received_at": "2026-12-11T15:45:00+01:00",
+      "expected_status": "import_failed",
+      "expected_findings": [
+        "unreadable_file"
+      ],
+      "related_document": null
+    }
+  ]
+}
