@@ -1,6 +1,8 @@
 # Datensatzbeschreibung – UCI Online Retail II
 
-Ausgangsdatensatz analysieren für die Erstellung und Aufbereitung der Testdaten
+Ausgangsdatensatz analysieren zur Erstellung und Aufbereitung der Testdaten
+
+Anmerkung: Der Datensatz stammt von einem britischen Großhändler für Geschenk- und Wohnaccessoires, dessen Kunden überwiegend Einzelhändler sind. Das Handelsunternehmen im Projekt wird deshalb als Großhändler dieser Branche betrachtet. 
 
 ---
 
