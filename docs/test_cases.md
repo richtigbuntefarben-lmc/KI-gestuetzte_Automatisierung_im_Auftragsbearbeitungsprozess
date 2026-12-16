@@ -95,11 +95,30 @@ Keine eigene Anforderung, aber aussagekräftig für den Einsatz eines LLM.
 
 Jeder Fall kommt mindestens einmal vor. Jedes Dokument enthält genau einen Fall, damit die Auswertung eindeutig bleibt. Die meisten Bestellungen sind auf Deutsch; R2 deckt Kunden aus Großbritannien und Frankreich ab. Liefertermine werden relativ zum Eingangsdatum des Dokuments gewählt.
 
-| Kanal | Dokumente | Fälle |
-|---|---|---|
-| E-Mail | E-01 bis E-20 | A1, A1, A2, A5, A7, A9, R1, R2 (Englisch), B2, B3, B7, B10, B11, B17, B18, B22, B23, B24, R3, D1 |
-| PDF | P-01 bis P-20 | A1, A1, A3, A4, A6, A8, R2 (Französisch), R4, B1, B4, B5, B6, B8, B9, B12, B14, B15, B16, B20, C1 |
-| Excel | X-01 bis X-20 | A1, A1, A2, A3, A4, A6, A8, R2 (Englisch), B1, B3, B5, B9, B13, B14, B15, B16, B19, B21, C2, C3 |
+Dateiname = Kanal und Nummer, z. B. `E-05.eml` = E-Mail Nr. 05.
+
+| Nr. | E-Mail `E-xx.eml` | PDF `P-xx.pdf` | Excel `X-xx.xlsx` |
+|---|---|---|---|
+| 01 | A1 Standardbestellung | A1 Standardbestellung | A1 Standardbestellung |
+| 02 | A1 Standardbestellung | A1 Standardbestellung | A1 Standardbestellung |
+| 03 | A2 Datum in anderer Schreibweise | A3 Einheiten abgekürzt | A2 Datum in anderer Schreibweise |
+| 04 | A5 Lieferort anders geschrieben | A4 Tippfehler im Artikel | A3 Einheiten abgekürzt |
+| 05 | A7 Bestellung im PDF-Anhang | A6 Kein Preis angegeben | A4 Tippfehler im Artikel |
+| 06 | A9 Mengen in Worten | A8 Artikelnummer statt Name | A6 Kein Preis angegeben |
+| 07 | R1 Antwortverlauf mit alter Bestellung im Zitat | R2 Bestellung auf Französisch | A8 Artikelnummer statt Name |
+| 08 | R2 Bestellung auf Englisch | R4 Lange Bestellung (25 Positionen, zwei Seiten) | R2 Bestellung auf Englisch |
+| 09 | B2 Keine Positionen | B1 Lieferdatum fehlt | B1 Lieferdatum fehlt |
+| 10 | B3 Menge fehlt | B4 Menge negativ | B3 Menge fehlt |
+| 11 | B7 Lieferdatum unklar | B5 Menge ungewöhnlich hoch | B5 Menge ungewöhnlich hoch |
+| 12 | B10 Unbekannter Absender | B6 Lieferdatum in der Vergangenheit | B9 Lieferung zu kurzfristig |
+| 13 | B11 Absender passt nicht zur Firma | B8 Lieferdatum ungültig | B13 Lieferort gehört anderem Kunden |
+| 14 | B17 Duplikat von E-01 | B9 Lieferung zu kurzfristig | B14 Artikel nicht im Sortiment |
+| 15 | B18 Ergänzung zu E-02 | B12 Lieferort unbekannt | B15 Mehrdeutiger Artikel |
+| 16 | B22 Stornierung von P-01 | B14 Artikel nicht im Sortiment | B16 Position doppelt |
+| 17 | B23 Weitergeleitete E-Mail | B15 Mehrdeutiger Artikel | B19 Falsche Einheit |
+| 18 | B24 Mehrere Lieferorte | B16 Position doppelt | B21 Zahlenformat mehrdeutig (Englisch) |
+| 19 | R3 Anweisung an die KI im Text | B20 Artikelnummer und Name widersprechen sich | C2 Beschädigte Excel-Datei |
+| 20 | D1 Keine Bestellung (Kataloganfrage) | C1 PDF als Bild ohne Textebene | C3 Bestellung auf dem zweiten Tabellenblatt |
 
 | Erwarteter Status | E-Mail | PDF | Excel | Summe |
 |---|---|---|---|---|
