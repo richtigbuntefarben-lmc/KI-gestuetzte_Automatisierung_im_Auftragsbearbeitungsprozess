@@ -196,11 +196,13 @@ Die Werte wurden mit Python (Pandas) direkt aus der Originaldatei ermittelt (Sta
 | Kunden | 50 | Nur mit Customer ID, mindestens mehrere Bestellungen im Zeitraum, mehrere Länder vertreten |
 | Historische Bestellungen | 500 | Rechnungen der 50 Kunden, ohne Stornos, nur Positionen mit den 100 ausgewählten Produkten |
 
+**Zeitraum der historischen Bestellungen:** Die Rechnungen stammen vom Dezember 2009 bis Dezember 2011. Damit die Daten aktueller wirken, werden sie in den Zeitraum Januar 2023 bis November 2026 verschoben. Monat, Tag und Uhrzeit bleiben dabei erhalten (das Weihnachtsgeschäft im Herbst bleibt sichtbar), das Datum wird um höchstens drei Tage verschoben, damit der Wochentag gleich bleibt. Lieferdatum (2 bis 10 Werktage nach Bestellung) und Lieferort (eine Niederlassung des Kunden) sind synthetisch. Die Spalte `source_invoice` enthält die ursprüngliche Rechnungsnummer, sodass jede Bestellung auf den Rohdatensatz zurückgeführt werden kann.
+
 Die Auswahl erfolgt reproduzierbar im Skript `src/prepare_data.py` (fester Zufallswert).
 
 ---
 
-## 7. Lizenz, Änderungen und Datenschutz (Aufgabe 4.6)
+## 7. Lizenz, Änderungen und Datenschutz
 
 Der Datensatz steht unter **CC BY 4.0** (https://creativecommons.org/licenses/by/4.0/). Nutzung, Veränderung und Weitergabe sind für jeden Zweck erlaubt, wenn die Quelle genannt, die Lizenz angegeben und Änderungen kenntlich gemacht werden. Die Quellenangabe steht in Abschnitt 2 und in der README. Sie gilt auch für die Dateien in `data/master_data/` und `data/historical/`, weil diese aus dem Datensatz abgeleitet sind.
 
