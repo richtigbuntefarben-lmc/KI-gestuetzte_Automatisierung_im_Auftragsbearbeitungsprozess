@@ -172,7 +172,7 @@ Die Werte wurden mit Python (Pandas) direkt aus der Originaldatei ermittelt (Sta
 | Niederlassungen, Lieferadressen | synthetisch erzeugen (`customer_branch`) |
 | Einheiten (Stück, Packung …) | aus der Bezeichnung ableiten oder einheitlich „Stück“ |
 | Kategorie, Farbe, Format | optional aus der Bezeichnung ableiten (z. B. „PINK“, „SMALL“) |
-| Deutsche Artikelbezeichnungen | für ausgewählte Artikel als Alias anlegen (`article_alias`) |
+| Deutsche Artikelbezeichnungen | in den Testbestellungen verwendet (`src/generate_orders.py`); ob sie zusätzlich als Alias (`article_alias`) gespeichert werden, wird beim Bau des Prototyps entschieden |
 | Lieferdatum, Lieferort je Bestellung | synthetisch für die Bestelldokumente erzeugen |
 
 ### 5.3 Besonderheiten, die das Projekt beeinflussen
