@@ -339,7 +339,7 @@ Keine Netzwerkschnittstelle, sondern Python-Bibliotheken innerhalb von Modul 4.
 | Kunde | E-Mail-Domain exakt, sonst Name mit RapidFuzz | `customer_id` oder „Kunde unbekannt“ |
 | Niederlassung | Lieferort gegen `postal_area.city` der Niederlassungen des Kunden (RapidFuzz) | `branch_id` oder Warnung |
 | Artikel, Stufe 1 | RapidFuzz gegen `article.name` und `article_alias.alias_text` | `fuzzy_score` (0–1) |
-| Artikel, Stufe 2 | Sentence Transformers (mehrsprachiges Modell, z. B. `paraphrase-multilingual-MiniLM-L12-v2`) gegen `article_embedding` | `semantic_score` (0–1) |
+| Artikel, Stufe 2 | Sentence Transformers (mehrsprachiges Modell, z. B. `paraphrase-multilingual-MiniLM-L12-v2`) gegen `article.name` und `article_alias.alias_text`; die Artikelvektoren werden beim Start berechnet | `semantic_score` (0–1) |
 | Gesamtwert | `total_score = 0,5 × fuzzy_score + 0,5 × semantic_score` | Kandidatenliste in `match_candidate`, Gesamtwert berechnet in der Sicht `v_match_candidate` |
 
 | Regel (Startwerte, Anpassung nach Evaluation) | `match_status` | BPMN-Folge |
@@ -388,7 +388,7 @@ Ein mehrsprachiges Modell ist nötig, weil die Bestellungen deutsch sind, die Ar
 }
 ```
 
-**Bestellung validieren** (BPMN, Pool ERP-System): Die ERP-Simulation prüft Pflichtfelder, bekannte Kunden- und Artikelnummern sowie Mengen größer 0.
+**Bestellung validieren** (BPMN, Pool ERP-System): Die ERP-Simulation prüft Pflichtfelder, bekannte Kunden-, Niederlassungs- und Artikelnummern sowie Mengen größer 0.
 
 **Rückmeldung an die KI**
 
