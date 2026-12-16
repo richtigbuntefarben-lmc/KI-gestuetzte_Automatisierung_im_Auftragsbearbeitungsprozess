@@ -337,7 +337,7 @@ Keine Netzwerkschnittstelle, sondern Python-Bibliotheken innerhalb von Modul 4.
 | Schritt | Verfahren | Ergebnis |
 |---|---|---|
 | Kunde | E-Mail-Domain exakt, sonst Name mit RapidFuzz | `customer_id` oder „Kunde unbekannt“ |
-| Niederlassung | Lieferort gegen `customer_branch.city` (RapidFuzz) | `branch_id` oder Warnung |
+| Niederlassung | Lieferort gegen `postal_area.city` der Niederlassungen des Kunden (RapidFuzz) | `branch_id` oder Warnung |
 | Artikel, Stufe 1 | RapidFuzz gegen `article.name` und `article_alias.alias_text` | `fuzzy_score` (0–1) |
 | Artikel, Stufe 2 | Sentence Transformers (mehrsprachiges Modell, z. B. `paraphrase-multilingual-MiniLM-L12-v2`) gegen `article_embedding` | `semantic_score` (0–1) |
 | Gesamtwert | `total_score = 0,5 × fuzzy_score + 0,5 × semantic_score` | Kandidatenliste in `match_candidate`, Gesamtwert berechnet in der Sicht `v_match_candidate` |
