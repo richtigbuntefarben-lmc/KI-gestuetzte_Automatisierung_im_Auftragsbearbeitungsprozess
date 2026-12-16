@@ -200,6 +200,17 @@ Die Auswahl erfolgt reproduzierbar im Skript `src/prepare_data.py` (fester Zufal
 
 ---
 
-## 7. Lizenz
+## 7. Lizenz, Änderungen und Datenschutz (Aufgabe 4.6)
 
-Der Datensatz steht unter **CC BY 4.0**. Nutzung, Veränderung und Weitergabe sind für jeden Zweck erlaubt, wenn die Quelle genannt wird. Die Quellenangabe steht in Abschnitt 2 und in der README. Die ausführliche Dokumentation aller Datenquellen und Lizenzen folgt in Aufgabe 4.6.
+Der Datensatz steht unter **CC BY 4.0** (https://creativecommons.org/licenses/by/4.0/). Nutzung, Veränderung und Weitergabe sind für jeden Zweck erlaubt, wenn die Quelle genannt, die Lizenz angegeben und Änderungen kenntlich gemacht werden. Die Quellenangabe steht in Abschnitt 2 und in der README. Sie gilt auch für die Dateien in `data/master_data/` und `data/historical/`, weil diese aus dem Datensatz abgeleitet sind.
+
+**Änderungen gegenüber dem Original:** Bereinigung (Stornos, Nicht-Produkt-Codes, fehlende Kunden, Dubletten entfernt), Auswahl von 100 Artikeln und 50 Kunden, Umrechnung der Preise in EUR, Ableitung von Kategorie, Farbe, Format und Einheit aus der Bezeichnung, Verschiebung der Bestelldaten in den Zeitraum 2023 bis 2026, Ergänzung synthetischer Firmennamen, E-Mail-Domains, Niederlassungen, Liefertermine und Bestelldokumente.
+
+**Modelle:** Die verwendeten Modelle stehen unter Lizenzen, die die Nutzung im Projekt erlauben.
+
+| Modell | Verwendung | Lizenz |
+|---|---|---|
+| Qwen2.5-7B-Instruct (über Ollama) | Extraktion der Bestelldaten | Apache 2.0 |
+| paraphrase-multilingual-MiniLM-L12-v2 (Sentence Transformers) | Abgleich der Artikel nach Bedeutung | Apache 2.0 |
+
+**Datenschutz und reale Bezüge:** Die Daten enthalten keine personenbezogenen Daten. Die Kundennummern aus UCI sind Zahlen ohne Bezug zu Personen; Firmennamen und Ansprechpartner sind erfunden. Alle E-Mail-Domains enden auf `.example`, eine für Beispiele reservierte Endung (RFC 2606). Adressen bestehen aus realen Straßen und Postleitzahlen mit erfundenen Hausnummern.
