@@ -260,7 +260,8 @@ Die Stammdaten werden mit Pandas aus **UCI Online Retail II** geladen (oder aus 
 | Tabelle | Inhalt | Herkunft | Anforderungen |
 |---|---|---|---|
 | `customer` | Kunde mit Name, E-Mail-Domain, Land | `customer_id`, `country` aus UCI; Name und Domain synthetisch | FA-15, FA-16 |
-| `customer_branch` | Niederlassungen bzw. Lieferorte | synthetisch | FA-17 |
+| `customer_branch` | Niederlassungen bzw. Lieferorte mit Straße und Hausnummer | synthetisch | FA-17 |
+| `postal_area` | Postleitzahl und Ort je Land | echte Postleitzahlen und Orte | FA-14, FA-17 |
 | `article` | Artikelnummer, Bezeichnung, optionale Merkmale (Kategorie, Farbe, Format), Einheit, Preis | `StockCode`, `Description`, `Price` aus UCI | FA-18, FA-20 |
 | `article_alias` | Alternative Bezeichnungen, z. B. deutsche Übersetzungen und häufige Schreibweisen | manuell bzw. generiert | FA-13, FA-18 |
 | `article_embedding` | Vektor je Artikel für den Bedeutungsvergleich | Sentence Transformers | FA-18, FA-19 |
@@ -308,7 +309,7 @@ Das Schema erfüllt die **dritte Normalform** (Vorgabe Phase 3):
 | `validation_check` und `review_action` verweisen über `(order_id, position_no)` auf eine Position | Eine zusätzliche `item_id` würde `order_id` noch einmal bestimmen (transitive Abhängigkeit). |
 | ERP-Positionen in eigener Tabelle `erp_order_item` | Keine mehrwertigen Angaben in einer Spalte. |
 | ERP-Auftragsnummer nur in `erp_transmission` | Keine doppelte Speicherung. Die Bestellübersicht holt sie über die Sicht `v_order_overview`. |
-| `postal_code` und `city` gemeinsam in `customer_branch` | Eine Postleitzahl bestimmt in Deutschland nicht eindeutig einen Ort. Es besteht keine funktionale Abhängigkeit. |
+| Postleitzahl und Ort in eigener Tabelle `postal_area` | Jede Kombination aus Land, Postleitzahl und Ort wird nur einmal gespeichert. Das Land gehört zum Schlüssel, weil Postleitzahlen nur innerhalb eines Landes eindeutig sind. Der Ort gehört dazu, weil in Deutschland eine Postleitzahl mehrere Gemeinden abdecken kann. |
 | `unit_price` in `order_item` | Preis zum Bestellzeitpunkt. Er bleibt erhalten, wenn sich der Artikelpreis später ändert. |
 | JSON-Spalten (`raw_input`, `raw_response`, `request_payload`, `expected_json`) | Speichern Dokumente bzw. Protokolle, die nur als Ganzes gelesen und nie nach Einzelwerten abgefragt werden. |
 
