@@ -1,0 +1,84 @@
+branch_id,customer_id,name,street,house_number,postal_area_id
+1,12748,Hauptsitz,Oxford Street,32,1
+2,12748,Niederlassung Liverpool,Bold Street,29,9
+3,17841,Hauptsitz,Donegall Place,87,4
+4,14606,Hauptsitz,Buchanan Street,76,18
+5,14606,Niederlassung Cardiff,Queen Street,55,3
+6,15311,Hauptsitz,Queen Street,28,3
+7,13089,Hauptsitz,Oxford Street,4,20
+8,17850,Hauptsitz,Buchanan Street,29,18
+9,17850,Niederlassung Norwich,Gentleman's Walk,58,14
+10,14527,Hauptsitz,Oxford Street,90,1
+11,14527,Niederlassung Birmingham,New Street,55,6
+12,13798,Hauptsitz,Market Street,28,5
+13,15039,Hauptsitz,Fargate,49,11
+14,15039,Niederlassung Belfast,Donegall Place,13,4
+15,15039,Niederlassung Cardiff,Queen Street,46,3
+16,16029,Hauptsitz,Oxford Street,104,20
+17,16029,Niederlassung Liverpool,Bold Street,6,9
+18,18102,Hauptsitz,Buchanan Street,119,18
+19,18102,Niederlassung Belfast,Donegall Place,49,4
+20,15061,Hauptsitz,Northumberland Street,107,10
+21,13408,Hauptsitz,Long Row,25,12
+22,13408,Niederlassung Aberdeen,Union Street,91,19
+23,16422,Hauptsitz,Broadmead,99,8
+24,17377,Hauptsitz,Queen Street,110,3
+25,12921,Hauptsitz,Donegall Place,49,4
+26,17243,Hauptsitz,Long Row,21,12
+27,13767,Hauptsitz,Briggate,86,7
+28,13694,Hauptsitz,Queen Street,78,3
+29,17675,Hauptsitz,Buchanan Street,21,18
+30,17675,Niederlassung Bristol,Broadmead,60,8
+31,14680,Hauptsitz,Buchanan Street,29,18
+32,15005,Hauptsitz,Princes Street,106,2
+33,15005,Niederlassung Bristol,Broadmead,5,8
+34,12971,Hauptsitz,Stonegate,9,13
+35,12971,Niederlassung Liverpool,Bold Street,28,9
+36,17757,Hauptsitz,Union Street,84,19
+37,17757,Niederlassung Sheffield,Fargate,64,11
+38,17757,Niederlassung Leeds,Briggate,51,7
+39,13468,Hauptsitz,North Street,18,15
+40,13468,Niederlassung Manchester,Market Street,32,5
+41,13468,Niederlassung Liverpool,Bold Street,96,9
+42,12471,Hauptsitz,Mönckebergstraße,75,29
+43,12471,Niederlassung Potsdam,Brandenburger Straße,55,32
+44,12621,Hauptsitz,Breiter Weg,18,33
+45,12621,Niederlassung Mainz,Große Bleiche,66,26
+46,12621,Niederlassung Düsseldorf,Königsallee,64,24
+47,12720,Hauptsitz,Leopoldstraße,111,22
+48,12474,Hauptsitz,Große Bleiche,102,26
+49,12709,Hauptsitz,Königstraße,49,23
+50,12709,Niederlassung Hannover,Georgstraße,77,27
+51,12682,Hauptsitz,Rue Le Bastard,111,63
+52,12682,Niederlassung Bordeaux,Rue Sainte-Catherine,2,59
+53,12682,Niederlassung Orléans,Rue de la République,88,66
+54,12681,Hauptsitz,Rue du Gros-Horloge,97,65
+55,12681,Niederlassung Rennes,Rue Le Bastard,35,63
+56,12437,Hauptsitz,Rue Faidherbe,38,60
+57,12437,Niederlassung Lyon,Rue de la République,56,56
+58,12583,Hauptsitz,Rue de Rivoli,93,55
+59,13520,Hauptsitz,Multergasse,117,50
+60,13520,Niederlassung Basel,Freie Strasse,14,48
+61,13520,Niederlassung Aarau,Bahnhofstrasse,112,54
+62,12451,Hauptsitz,Bahnhofstrasse,20,54
+63,12451,Niederlassung Luzern,Pilatusstrasse,48,49
+64,12422,Hauptsitz,Bahnhofstrasse,77,54
+65,12422,Niederlassung Zürich,Bahnhofstrasse,42,46
+66,12360,Hauptsitz,Herrengasse,119,38
+67,12865,Hauptsitz,Maria-Theresien-Straße,31,41
+68,12358,Hauptsitz,Herrengasse,11,38
+69,12417,Hauptsitz,Meir,99,68
+70,12417,Niederlassung Mons,Rue de la Chaussée,17,75
+71,12395,Hauptsitz,Rue de Fer,71,74
+72,12362,Hauptsitz,Rue de la Chaussée,112,75
+73,14911,Hauptsitz,St Patrick's Street,92,78
+74,14911,Niederlassung Kilkenny,High Street,40,81
+75,14156,Hauptsitz,Shop Street,57,79
+76,14016,Hauptsitz,O'Connell Street,29,80
+77,14016,Niederlassung Dublin,Grafton Street,9,77
+78,14016,Niederlassung Kilkenny,High Street,44,81
+79,14646,Hauptsitz,Nieuwestad,51,90
+80,12759,Hauptsitz,Grote Houtstraat,117,82
+81,12759,Niederlassung Utrecht,Oudegracht,65,83
+82,12540,Hauptsitz,Passeig de Gràcia,116,92
+83,12557,Hauptsitz,Calle Alfonso I,10,96
