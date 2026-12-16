@@ -1,0 +1,99 @@
+postal_area_id,country,postal_code,city
+1,United Kingdom,W1C 1JB,London
+2,United Kingdom,EH2 4TG,Edinburgh
+3,United Kingdom,CF10 2BE,Cardiff
+4,United Kingdom,BT1 5BA,Belfast
+5,United Kingdom,M1 1PT,Manchester
+6,United Kingdom,B2 4DU,Birmingham
+7,United Kingdom,LS1 6NP,Leeds
+8,United Kingdom,BS1 3EU,Bristol
+9,United Kingdom,L1 4EU,Liverpool
+10,United Kingdom,NE1 7AF,Newcastle upon Tyne
+11,United Kingdom,S1 2HE,Sheffield
+12,United Kingdom,NG1 6JE,Nottingham
+13,United Kingdom,YO1 8AW,York
+14,United Kingdom,NR2 1NA,Norwich
+15,United Kingdom,BN1 1RH,Brighton
+16,United Kingdom,OX1 3HL,Oxford
+17,United Kingdom,CB2 3HX,Cambridge
+18,United Kingdom,G1 3JE,Glasgow
+19,United Kingdom,AB11 6BB,Aberdeen
+20,United Kingdom,SA1 3JW,Swansea
+21,Germany,10117,Berlin
+22,Germany,80802,München
+23,Germany,70173,Stuttgart
+24,Germany,40212,Düsseldorf
+25,Germany,65183,Wiesbaden
+26,Germany,55116,Mainz
+27,Germany,30159,Hannover
+28,Germany,24103,Kiel
+29,Germany,20095,Hamburg
+30,Germany,28195,Bremen
+31,Germany,19053,Schwerin
+32,Germany,14467,Potsdam
+33,Germany,39104,Magdeburg
+34,Germany,99084,Erfurt
+35,Germany,01069,Dresden
+36,Germany,66111,Saarbrücken
+37,Austria,1070,Wien
+38,Austria,8010,Graz
+39,Austria,4020,Linz
+40,Austria,5020,Salzburg
+41,Austria,6020,Innsbruck
+42,Austria,9020,Klagenfurt
+43,Austria,6900,Bregenz
+44,Austria,3100,St. Pölten
+45,Austria,7000,Eisenstadt
+46,Switzerland,8001,Zürich
+47,Switzerland,3011,Bern
+48,Switzerland,4001,Basel
+49,Switzerland,6003,Luzern
+50,Switzerland,9000,St. Gallen
+51,Switzerland,1204,Genève
+52,Switzerland,1003,Lausanne
+53,Switzerland,7000,Chur
+54,Switzerland,5000,Aarau
+55,France,75001,Paris
+56,France,69002,Lyon
+57,France,13001,Marseille
+58,France,31000,Toulouse
+59,France,33000,Bordeaux
+60,France,59800,Lille
+61,France,67000,Strasbourg
+62,France,44000,Nantes
+63,France,35000,Rennes
+64,France,21000,Dijon
+65,France,76000,Rouen
+66,France,45000,Orléans
+67,Belgium,1000,Bruxelles
+68,Belgium,2000,Antwerpen
+69,Belgium,9000,Gent
+70,Belgium,8000,Brugge
+71,Belgium,3000,Leuven
+72,Belgium,3500,Hasselt
+73,Belgium,4000,Liège
+74,Belgium,5000,Namur
+75,Belgium,7000,Mons
+76,Belgium,6700,Arlon
+77,Ireland,D02,Dublin
+78,Ireland,T12,Cork
+79,Ireland,H91,Galway
+80,Ireland,V94,Limerick
+81,Ireland,R95,Kilkenny
+82,Netherlands,2011 SJ,Haarlem
+83,Netherlands,3511 AD,Utrecht
+84,Netherlands,2511 BC,Den Haag
+85,Netherlands,9711 LC,Groningen
+86,Netherlands,6811 CX,Arnhem
+87,Netherlands,8011 RC,Zwolle
+88,Netherlands,6211 CT,Maastricht
+89,Netherlands,5211 ME,'s-Hertogenbosch
+90,Netherlands,8911 CJ,Leeuwarden
+91,Spain,28013,Madrid
+92,Spain,08007,Barcelona
+93,Spain,46004,Valencia
+94,Spain,41004,Sevilla
+95,Spain,01005,Vitoria-Gasteiz
+96,Spain,50003,Zaragoza
+97,Spain,15705,Santiago de Compostela
+98,Spain,07012,Palma
