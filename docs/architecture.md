@@ -270,8 +270,8 @@ Die Stammdaten werden mit Pandas aus **UCI Online Retail II** geladen (oder aus 
 
 | Tabelle | Inhalt | Anforderungen |
 |---|---|---|
-| `orders` | Kopfdaten: Kanal, Original, Rohdaten (JSON), Absender, Status, Kunde, Lieferdatum, Lieferort. `content_hash` dient der Duplikaterkennung, `related_order_id` verweist bei Ergänzungen auf die ursprüngliche Bestellung. | FA-04, FA-24, FA-25, FA-28 |
-| `order_item` | Positionen, eindeutig über Bestellung und Positionsnummer: Originaltext, bereinigte Bezeichnung, Menge, Einheit, Artikel, Preis, Zuordnungsstatus, Textstelle und Konfidenz | FA-07, FA-11, FA-12, FA-13, FA-18, FA-19, FA-20, TA-01 |
+| `orders` | Kopfdaten: Kanal, Original, Rohdaten (JSON), Absender, Status, Auftraggeber (Kunde), Lieferdatum, Lieferort (Niederlassung). `content_hash` dient der Duplikaterkennung, `related_order_id` verweist bei Ergänzungen auf die ursprüngliche Bestellung. | FA-04, FA-16, FA-17, FA-24, FA-25, FA-28 |
+| `order_item` | Positionen, eindeutig über Bestellung und Positionsnummer: Originaltext, bereinigte Bezeichnung, Merkmale aus dem Bestelltext (Farbe, Format), Menge, Einheit, Artikel, Preis, Zuordnungsstatus, Textstelle und Konfidenz | FA-07, FA-11, FA-12, FA-13, FA-18, FA-19, FA-20, TA-01 |
 | `match_candidate` | Mögliche Artikel mit Trefferwerten aus RapidFuzz und Sentence Transformers. Der Gesamtwert wird in der Sicht `v_match_candidate` berechnet. | FA-19 |
 
 ### 8.3 Verarbeitung, Protokoll und Kennzahlen
@@ -294,14 +294,14 @@ Die Stammdaten werden mit Pandas aus **UCI Online Retail II** geladen (oder aus 
 
 | Tabelle | Inhalt | Anforderungen |
 |---|---|---|
-| `erp_order` | Empfangene Aufträge mit Auftragsnummer. `source_order_id` ermöglicht die ERP-Statusprüfung, `idempotency_key` verhindert Doppelbuchungen. | FA-33, FA-36 |
+| `erp_order` | Empfangene und historische Aufträge mit Auftragsnummer, Kunde (Auftraggeber) und Niederlassung (Lieferort). `source_order_id` ermöglicht die ERP-Statusprüfung und verhindert Doppelbuchungen; bei historischen Aufträgen ist sie leer. | FA-33, FA-36 |
 | `erp_order_item` | Positionen eines ERP-Auftrags. Der Gesamtbetrag wird in der Sicht `v_erp_order_total` berechnet. | FA-33 |
 
 Zwischen Order-Datenbank und ERP-Datenbank gibt es **keinen Fremdschlüssel**. Die Verbindung entsteht nur über die REST-Schnittstelle (Auftragsnummer und `source_order_id`).
 
 ### 8.6 Normalisierung und Sichten
 
-Das Schema erfüllt die **dritte Normalform** (Vorgabe Phase 3):
+Das Schema erfüllt die **dritte Normalform**:
 
 | Entscheidung | Begründung |
 |---|---|
@@ -310,6 +310,9 @@ Das Schema erfüllt die **dritte Normalform** (Vorgabe Phase 3):
 | ERP-Positionen in eigener Tabelle `erp_order_item` | Keine mehrwertigen Angaben in einer Spalte. |
 | ERP-Auftragsnummer nur in `erp_transmission` | Keine doppelte Speicherung. Die Bestellübersicht holt sie über die Sicht `v_order_overview`. |
 | Postleitzahl und Ort in eigener Tabelle `postal_area` | Jede Kombination aus Land, Postleitzahl und Ort wird nur einmal gespeichert. Das Land gehört zum Schlüssel, weil Postleitzahlen nur innerhalb eines Landes eindeutig sind. Der Ort gehört dazu, weil in Deutschland eine Postleitzahl mehrere Gemeinden abdecken kann. |
+| `customer_id` und `branch_id` in `orders` und `erp_order` | Auftraggeber und Lieferort sind getrennte Rollen, wie in ERP-Systemen üblich. Der Lieferort darf auch einer anderen Firma gehören (z. B. im Konzern). `branch_id` bestimmt deshalb nicht den Auftraggeber; es gibt keine transitive Abhängigkeit. Gehört der Lieferort nicht zum Auftraggeber, erzeugt die Prüfung eine Warnung. |
+| Kein gespeicherter Idempotency-Key | Der Schlüssel wird aus der `order_id` gebildet (`order-1042`) und ist damit bereits bekannt. |
+| Keine Tabelle für Artikelvektoren | Die Vektoren der 100 Artikel werden beim Start der Anwendung berechnet (etwa eine Sekunde). |
 | `unit_price` in `order_item` | Preis zum Bestellzeitpunkt. Er bleibt erhalten, wenn sich der Artikelpreis später ändert. |
 | JSON-Spalten (`raw_input`, `raw_response`, `request_payload`, `expected_json`) | Speichern Dokumente bzw. Protokolle, die nur als Ganzes gelesen und nie nach Einzelwerten abgefragt werden. |
 
