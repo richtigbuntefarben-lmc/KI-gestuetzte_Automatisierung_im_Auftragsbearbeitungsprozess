@@ -10,6 +10,8 @@ Der Datensatz bildet die Grundlage für die Testdaten des Prototyps:
 
 - **Produktstammdaten** (100 Artikel) → `data/master_data/products.csv`
 - **Kundenstammdaten** (50 Kunden) → `data/master_data/customers.csv`
+- **Lieferadressen** (1 bis 3 je Kunde) → `data/master_data/customer_branches.csv`
+- **Postleitzahlen und Orte** → `data/master_data/postal_areas.csv`
 - **Historische Bestellungen** (500 Bestellungen) → `data/historical/orders.csv`
 - Ausgangsmaterial für die **synthetischen Bestelldokumente** (E-Mail, PDF, Excel)
 
