@@ -1,0 +1,19 @@
+Von: Martina Eder <einkauf@eder-wohnen.example>
+An: bestellung@lieferant.example
+Datum: 14.12.2026, 10:22
+Betreff: Bestellung EW-2026-088
+
+Grüß Gott,
+
+bitte liefern Sie uns folgende Artikel:
+
+12 Stück Lunchtasche Woodland
+24 Stück Zink-Teelichthalter Einzelherz
+6 Stück Etagere Regency 3-stöckig
+
+Lieferadresse: Herrengasse 119, 8010 Graz
+Gewünschter Liefertermin: 18.01.2027
+
+Mit freundlichen Grüßen
+Martina Eder
+Eder Wohnen GmbH
