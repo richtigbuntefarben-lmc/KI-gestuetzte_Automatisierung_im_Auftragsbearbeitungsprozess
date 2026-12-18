@@ -13,7 +13,7 @@ Alle Beispielwerte (Kunden-IDs, Artikelnummern, Preise) sind **Testdaten** zur V
 
 | Nr. | Schnittstelle | Von → Nach | Technik | BPMN | Anforderungen |
 |---|---|---|---|---|---|
-| S1 | Bestelleingang | Kunde → n8n | IMAP, Dateisystem | *Bestellung abgeben* → *Bestellung Eingang* | FA-01, FA-02, FA-03 |
+| S1 | Bestelleingang | Kunde → n8n | IMAP, Dateisystem | *Bestellung abgeben* → *Bestellung Eingang* | FA-01, FA-02, FA-03, FA-03A |
 | S2 | Prozesssteuerung | n8n → Order Service | REST, JSON | Lane KI-Anwendung | FA-42 |
 | S3 | KI-Extraktion | Order Service ↔ Qwen / Ollama | HTTP, JSON | *Bestelldaten extrahieren (LLM)* | FA-07, FA-08, FA-09, TA-01 |
 | – | Stammdatenabgleich (intern) | Order Service ↔ Sentence Transformers | Python-Bibliothek | *Kunden- und Produktdaten abgleichen* | FA-15, FA-16, FA-17, FA-18, FA-19, FA-20 |
