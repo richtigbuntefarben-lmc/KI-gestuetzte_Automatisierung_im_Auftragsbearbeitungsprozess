@@ -9,6 +9,7 @@ User Storys zu allen Must-have-Anforderungen. Die ID verweist auf die zugehörig
 | FA-01 | Ich als | Mitarbeiter | möchte, dass das System Bestellungen aus E-Mails einliest, | damit ich sie nicht manuell abtippen muss. |
 | FA-02 | Ich als | Mitarbeiter | möchte, dass das System Bestellungen aus PDF-Dokumenten einliest, | damit ich den Inhalt nicht abschreiben muss. |
 | FA-03 | Ich als | Mitarbeiter | möchte, dass das System Bestellungen aus Excel-Dateien einliest, | damit ich die Positionen nicht einzeln übertragen muss. |
+| FA-03A | Ich als | Mitarbeiter | möchte, dass das System Bestellungen aus Text-Dateien einliest, | damit ich die Positionen nicht von Hand übertragen muss. |
 | FA-04 | Ich als | Mitarbeiter | möchte, dass alle Bestellungen unabhängig vom Format gleich weiterverarbeitet werden und das Original erhalten bleibt, | damit ich jederzeit nachsehen kann, was der Kunde ursprünglich geschickt hat. |
 | FA-05 | Ich als | Mitarbeiter | möchte benachrichtigt werden, wenn eine Datei nicht gelesen werden kann, | damit keine Bestellung unbemerkt verloren geht. |
 | FA-07 | Ich als | Mitarbeiter | möchte, dass Kunde, Lieferdatum, Lieferort und Positionen automatisch aus dem Bestelltext erkannt werden, | damit ich die Angaben nicht selbst heraussuchen muss. |
