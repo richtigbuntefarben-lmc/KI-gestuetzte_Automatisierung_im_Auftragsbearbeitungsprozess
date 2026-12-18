@@ -65,12 +65,15 @@ Fehlende Werte sind `null`, nie leere Texte und nie geschätzte Werte (wie in `i
 
 ## 4. Eingangszeit
 
-| Format | Quelle für `received_at` |
+| Reihenfolge | Quelle für `received_at` |
 |---|---|
-| E-Mail | Kopfzeile `Date` |
-| TXT, PDF, Excel | Änderungszeit der Datei |
+| 1 | Eingangszeit, die beim Aufruf mitgegeben wird, z. B. von n8n, das die Ankunft der Datei kennt |
+| 2 | E-Mail: Kopfzeile `Date`; PDF und Excel: Erstellungszeit in den Dokumenteigenschaften |
+| 3 | Änderungszeit der Datei (z. B. bei TXT oder wenn die Datei beschädigt ist) |
 
 Ein Datum im Text des Dokuments (z. B. „Datum: 15.12.2026“) wird nicht ausgewertet, denn das wäre bereits Interpretation. Datumsprüfungen in Phase 7 beziehen sich auf `received_at` (siehe `test-plan.md`, Abschnitt 3).
+
+Git speichert keine Änderungszeiten von Dateien. Damit die Testdaten an jedem Tag und auf jedem Rechner dieselben Ergebnisse liefern, trägt jede PDF- und Excel-Testdatei ihre Eingangszeit in den Dokumenteigenschaften (`src/generate_orders.py`), so wie eine E-Mail in der Kopfzeile `Date`. Ausnahme ist die beschädigte Datei X-19; sie wird ohnehin als nicht lesbar gemeldet.
 
 ## 5. Fehler
 
@@ -148,11 +151,11 @@ In der späteren Prüfung führen alle Importfehler zum Prüfergebnis `unreadabl
 
 ## 8. Aufruf
 
-Die zentrale Importfunktion (Aufgabe 5.4) steht in `src/data_import.py`.
+Die zentrale Importfunktion (Aufgabe 5.4) steht in `src/data_import.py`. Im Terminal zeigt `python src/data_import.py data/inbox` eine Übersicht aller Dateien; mit `--out datei.json` werden die Ergebnisse zusätzlich gespeichert.
 
 | Funktion | Eingabe | Ausgabe |
 |---|---|---|
-| `import_document` | Pfad einer Datei | ein Ergebnis nach Abschnitt 3 |
+| `import_document` | Pfad einer Datei, optional die Eingangszeit | ein Ergebnis nach Abschnitt 3 |
 | `import_folder` | Pfad eines Ordners, z. B. `data/inbox` | Liste der Ergebnisse aller Dateien, nach Dateiname sortiert |
 
 ## 9. Speicherung

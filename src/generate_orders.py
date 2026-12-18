@@ -28,6 +28,8 @@ import io
 import json
 import os
 import random
+import re
+import zipfile
 from dataclasses import dataclass, field
 from datetime import date, datetime, timedelta, timezone
 from email.message import EmailMessage
@@ -39,6 +41,7 @@ import pandas as pd
 from openpyxl import Workbook
 from openpyxl.styles import Alignment, Font, PatternFill
 from PIL import Image, ImageDraw, ImageFont
+from pypdf import PdfReader, PdfWriter
 from reportlab.lib import colors
 from reportlab.lib.pagesizes import A4
 from reportlab.lib.styles import ParagraphStyle
@@ -982,10 +985,49 @@ def render_excel(o: Order) -> bytes:
     wb.properties.creator = o.customer.name
     buffer = io.BytesIO()
     wb.save(buffer)
-    data = buffer.getvalue()
+    data = set_excel_dates(buffer.getvalue(), o.received_at)
     if o.case == "C2":
         data = data[: len(data) // 2]               # truncated file, not a valid xlsx
     return data
+
+
+# ---------------------------------------------------------------------------
+# Document dates
+# ---------------------------------------------------------------------------
+# Git does not keep file times, so the receipt time is also stored inside
+# each PDF and Excel file (like the Date header of an e-mail). The import
+# reads it from there, whatever day the repository was cloned.
+
+def set_pdf_dates(data: bytes, when: datetime) -> bytes:
+    """Set CreationDate and ModDate of a PDF to the receipt time."""
+    offset = when.strftime("%z")                    # e.g. +0100
+    stamp = when.strftime("D:%Y%m%d%H%M%S") + f"{offset[:3]}'{offset[3:]}'"
+    writer = PdfWriter(clone_from=PdfReader(io.BytesIO(data)))
+    writer.add_metadata({"/CreationDate": stamp, "/ModDate": stamp})
+    buffer = io.BytesIO()
+    writer.write(buffer)
+    return buffer.getvalue()
+
+
+def set_excel_dates(data: bytes, when: datetime) -> bytes:
+    """Set 'created' and 'modified' of an .xlsx file to the receipt time.
+
+    openpyxl always writes the current time as 'modified', so the
+    properties file inside the ZIP archive is changed afterwards.
+    """
+    stamp = when.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    source = zipfile.ZipFile(io.BytesIO(data))
+    buffer = io.BytesIO()
+    with zipfile.ZipFile(buffer, "w", zipfile.ZIP_DEFLATED) as target:
+        for item in source.infolist():
+            content = source.read(item.filename)
+            if item.filename == "docProps/core.xml":
+                text = content.decode("utf-8")
+                text = re.sub(r"(<dcterms:(created|modified)[^>]*>)[^<]*",
+                              lambda m: m.group(1) + stamp, text)
+                content = text.encode("utf-8")
+            target.writestr(item, content)
+    return buffer.getvalue()
 
 
 # ---------------------------------------------------------------------------
@@ -1096,6 +1138,7 @@ def main() -> None:
                 data = render_email(o, render_pdf(o) if o.attachment else None)
         elif o.channel == "pdf":
             data = render_image_pdf(o) if o.case == "C1" else render_pdf(o)
+            data = set_pdf_dates(data, o.received_at)
         else:
             data = render_excel(o)
         write(target, data, o.received_at)

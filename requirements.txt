@@ -1,0 +1,14 @@
+# Python packages for Intelligent Order Processing
+# Install inside the virtual environment:  pip install -r requirements.txt
+
+# Phase 4: test data (src/prepare_data.py, src/generate_orders.py)
+pandas>=2.2
+reportlab>=4.0
+Pillow>=10.0
+
+# Phase 4 and 5: Excel and PDF (src/generate_orders.py, src/data_import.py)
+openpyxl>=3.1
+pypdf>=5.0
+
+# Tests
+pytest>=8.0
