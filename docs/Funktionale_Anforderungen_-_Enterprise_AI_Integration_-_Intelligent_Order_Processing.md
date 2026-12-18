@@ -11,6 +11,7 @@ Priorisierung nach MoSCoW: Must · Should · Could · Won't do
 | FA-01 | E-Mail-Import | Das System liest E-Mails ein und übernimmt Absender, Betreff, Datum und Text. | Must |  |
 | FA-02 | PDF-Import | Das System liest PDF-Bestellungen ein und extrahiert ihren Text. | Must |  |
 | FA-03 | Excel-Import | Das System liest Bestellungen aus Excel-Dateien ein. | Must |  |
+| FA-03A | TXT-Import | Das System liest Bestellungen aus TXT-Dateien ein und übernimmt ihren Text. | Must |  |
 | FA-04 | Einheitliche Weiterverarbeitung | Bestellungen aus allen Quellen werden unabhängig vom Eingangsformat einheitlich weiterverarbeitet. Das Originaldokument bleibt erhalten. | Must |  |
 | FA-05 | Fehler beim Import | Nicht lesbare oder nicht unterstützte Dateien werden erkannt und gemeldet. | Must |  |
 | FA-06 | OCR für gescannte PDFs | Auch Bild-PDFs ohne Textebene können gelesen werden. | Won't do | für Scope-Abgrenzung |
