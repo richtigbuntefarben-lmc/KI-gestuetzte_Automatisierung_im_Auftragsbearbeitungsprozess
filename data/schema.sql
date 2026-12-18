@@ -134,7 +134,7 @@ CREATE TABLE orders (
   updated_at             DATETIME      NOT NULL DEFAULT CURRENT_TIMESTAMP
                                        ON UPDATE CURRENT_TIMESTAMP,
   CONSTRAINT pk_orders PRIMARY KEY (order_id),
-  CONSTRAINT ck_orders_channel CHECK (source_channel IN ('email', 'pdf', 'excel')),
+  CONSTRAINT ck_orders_channel CHECK (source_channel IN ('email', 'pdf', 'excel', 'txt')),
   CONSTRAINT ck_orders_status CHECK (status IN (
     'imported', 'import_failed', 'extracted', 'auto_approved', 'review_required',
     'approved', 'rejected', 'transmission_retry', 'transmission_failed',
