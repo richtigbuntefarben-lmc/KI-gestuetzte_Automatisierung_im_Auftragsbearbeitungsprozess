@@ -17,7 +17,7 @@ Die Architektur folgt den Pools und Lanes des Soll-Prozesses:
 
 | BPMN | Architektur |
 |---|---|
-| Pool **Kunde** | Eingangskanäle E-Mail, PDF, Excel (S1) |
+| Pool **Kunde** | Eingangskanäle E-Mail, PDF, Excel, Textdatei (S1) |
 | Lane **KI-Anwendung** | n8n (Ablaufsteuerung) und Order Service (Fachlogik) |
 | Lane **Mitarbeiter** | Streamlit-Oberfläche (Arbeitsliste, Prüfansicht, Übertragungsfehler) |
 | Pool **ERP-System** | ERP-Simulation mit eigener Datenbank (S4) |
@@ -47,10 +47,10 @@ Die Architektur folgt den Pools und Lanes des Soll-Prozesses:
 
 | Komponente | Aufgabe | Technologie | Anforderungen |
 |---|---|---|---|
-| **Eingangskanäle** | Bestellungen kommen per E-Mail oder als PDF-/Excel-Datei im Eingangsordner an. | IMAP, Dateisystem | FA-01, FA-02, FA-03 |
+| **Eingangskanäle** | Bestellungen kommen per E-Mail oder als PDF-/Excel-/Text-Datei im Eingangsordner an. | IMAP, Dateisystem | FA-01, FA-02, FA-03, FA-03A |
 | **n8n** | Löst die Verarbeitung aus, ruft den Order Service auf, wartet zwischen Übertragungsversuchen, benachrichtigt Mitarbeiter. | n8n | FA-37, FA-42 |
 | **Order Service – REST-API** | Einheitlicher Zugang für n8n und die Oberfläche. Meldet sich per Webhook bei n8n, wenn ein Mitarbeiter eine Bestellung freigegeben hat. | FastAPI | – |
-| 1 Import & Eingangsprüfung | Liest E-Mail, PDF und Excel ein, erzeugt Rohdaten als JSON, legt das Original ab, prüft die Eingabedaten (lesbar, nicht leer, unterstütztes Format), berechnet einen Inhalts-Hash. | Python, pypdf, OpenPyXL | FA-01, FA-02, FA-03, FA-04, FA-05 |
+| 1 Import & Eingangsprüfung | Liest E-Mail, PDF, Excel und TXT ein, erzeugt Rohdaten als JSON, legt das Original ab, prüft die Eingabedaten (lesbar, nicht leer, unterstütztes Format), berechnet einen Inhalts-Hash. | Python, pypdf, OpenPyXL | FA-01, FA-02, FA-03, FA-3A, FA-04, FA-05 |
 | 2 KI-Extraktion | Übergibt die Rohdaten mit dem Extraktionsprompt an das LLM, prüft die Antwort gegen das JSON-Schema, speichert Textstelle und Konfidenz je Wert. | Qwen über Ollama, Prompt Engineering | FA-07, FA-08, FA-09, TA-01 |
 | 3 Bereinigung | Vereinheitlicht Datum, Mengen, Einheiten, Produktbezeichnungen und Orte. Korrigiert offensichtliche Tippfehler. | Pandas | FA-10, FA-11, FA-12, FA-13, FA-14 |
 | 4 Stammdatenabgleich | Ordnet Kunde, Niederlassung und Artikel zu, übernimmt Preise, erstellt Kandidatenlisten bei Mehrdeutigkeit. | SQL, RapidFuzz, Sentence Transformers | FA-15, FA-16, FA-17, FA-18, FA-19, FA-20 |
