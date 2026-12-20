@@ -16,7 +16,7 @@ Die Werte sind frei gewählte Beispiele. Der Zeitraum wird oben eingestellt; all
 | Prozess (FA-38) | automatisch verarbeitet und offen in Prüfung | zwei Kacheln |
 | Prozess (FA-38) | Automatisierungsquote: ohne manuellen Eingriff übertragene ÷ alle Bestellungen | Kachel, Zeitverlauf |
 | Prozess (FA-38) | Durchlaufzeit Eingang bis ERP, automatisch und manuell (Median) | zwei Kacheln |
-| Prozess | eingesparte Arbeitszeit und Kostenersparnis (Annahmen aus Phase 12) | Kachel |
+| Prozess (FA-38) | eingesparte Arbeitszeit und Kostenersparnis | Kachel |
 | Qualität (FA-39) | Ausnahmequote | Kachel |
 | Qualität (FA-39) | Fehlerarten | Balken |
 | Qualität (FA-39) | manuell korrigierte Felder | Kachel |
@@ -36,7 +36,7 @@ Gemessen an den Testbestellungen und ihren Soll-Ergebnissen. Angezeigt werden Is
 | **PZ-08 Fehlalarme** | allen gemeldeten Befunden | g ≤ 10 %<br>y über 10 bis 15 %<br>r > 15 % |
 | PZ-01 Import | 57 lesbaren Testbestellungen | g ≥ 95 %<br>y 90 bis unter 95 %<br>r < 90 % |
 | PZ-03 Pflichtfelder | 24 fehlerfreien Testbestellungen | g ≥ 95 %<br>y 90 bis unter 95 %<br>r < 90 % |
-| PZ-07 ERP-Übertragung | freigegebenen Bestellungen | g 100 %<br>r < 100 % |
+| PZ-07 ERP-Übertragung | freigegebenen Bestellungen (`approved`, `auto_approved`) | g 100 %<br>r < 100 % |
 
 Kernziele sind fett. PZ-05 und PZ-08 gehören zusammen: Strengere Prüfungen erkennen mehr Fehler, erzeugen aber mehr Fehlalarme.
 
