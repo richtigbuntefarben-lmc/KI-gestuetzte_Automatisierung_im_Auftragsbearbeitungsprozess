@@ -77,7 +77,7 @@ Die Kennzahlen und Zielwerte werden vor der Evaluation festgelegt, z. B. Anteil 
 |---|---|---|---|---|---|---|
 | FA-10 | Datumsformat | Must | ✓ | Modul 3 Bereinigung | A2 | Testdokumente |
 | FA-11 | Mengen und Einheiten | Must | ✓ | Modul 3 Bereinigung | A3, A9, B19, B21 | Testdokumente |
-| FA-12 | Produktbezeichnungen | Must | ✓ | Modul 3 Bereinigung | – | offen |
+| FA-12 | Produktbezeichnungen | Must | ✓ | Modul 3 Bereinigung | alle Positionen mit Farbe oder Format (49 Dokumente, z. B. E-01, E-13, P-08, X-05) | Testdokumente |
 | FA-13 | Tippfehlertoleranz | Should | – | Modul 3 Bereinigung | A4 | Testdokumente |
 | FA-14 | Orts- und Adressangaben | Should | – | Modul 3 Bereinigung | A5 | Testdokumente |
 
@@ -146,12 +146,12 @@ Die Kennzahlen und Zielwerte werden vor der Evaluation festgelegt, z. B. Anteil 
 | Anforderungen gesamt (einschließlich TA-01) | 44 |
 | davon Must | 35 |
 | Must mit User Story | 35 |
-| Must mit Testdokumenten | 23 |
+| Must mit Testdokumenten | 24 |
 | Must mit Modul-, Oberflächen- oder Systemtest | 11 |
-| Must ohne Test | 1 (FA-12) |
+| Must ohne Test | 0 |
 
 ## 6. Lücken und offene Punkte
 
 | Nr. | Punkt | Vorschlag |
 |---|---|---|
-| 1 | **FA-12 (Produktbezeichnungen) hat keinen eigenen Testfall.** Farbe und Format kommen in den Bestellungen vor (z. B.
+| 1 | **FA-12 (Produktbezeichnungen) wird über die Artikelnummer geprüft.** Die Soll-Ergebnisse enthalten je Position die erwartete Artikelnummer. Farbe und Format dieses Artikels stehen in `products.csv`. | Keine eigenen Soll-Werte für Farbe und Format, sonst wären sie doppelt gespeichert. Der Test vergleicht die erkannten Merkmale mit den Stammdaten des erwarteten Artikels. **OP gelöst**|
