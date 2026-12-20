@@ -14,5 +14,8 @@ pypdf>=5.0
 pymysql>=1.1
 cryptography>=42.0
 
+# Phase 6: check the language model's answer (src/schema_validation.py)
+jsonschema>=4.20
+
 # Tests
 pytest>=8.0
