@@ -1,0 +1,5 @@
+# version: order_extraction_v0
+# Erster Test am 18.12.2026, von Hand eingegeben mit "ollama run qwen2.5:7b".
+# Anweisung und Bestelltext (E-01, gekürzt) standen zusammen in einer Nachricht.
+
+Lies die folgende Bestellung und gib NUR JSON zurück mit den Feldern customer, delivery_date (Format JJJJ-MM-TT), delivery_location und items (Liste mit product, quantity, unit). Erfinde nichts; fehlt eine Angabe, schreibe null. Bestellung: Guten Tag, hiermit bestellen wir: - 10 Stück Kinderschürze Fairy Cake pink - 10 Stück Lunchtasche Woodland - 48 Stück Jumbo-Shopper Paisley rot. Lieferung an: Brandenburger Straße 55, 14467 Potsdam. Liefertermin: 25.01.2027. Unsere Bestellnummer: VO-2026-214. Mit freundlichen Grüßen Sabine Krüger, Einkauf, Vogt Dekoration GmbH
