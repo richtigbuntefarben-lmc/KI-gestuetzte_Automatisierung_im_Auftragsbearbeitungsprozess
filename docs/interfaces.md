@@ -524,7 +524,24 @@ Alle Werte beziehen sich auf Bestellungen, deren `orders.received_at` im gewähl
 | ERP-Übertragung | `erp_transmission`, `transmission` | `process_event.status_to`, `orders.status`, `erp_transmission.already_in_erp`, `erp_transmission.attempt_no` | hit = Status `transmitted`; total = Bestellungen mit `status_to` = `auto_approved` oder `approved`; Wiederholungen = Versuche mit `attempt_no` > 1 |
 | Manuell korrigierte Felder | `manually_corrected_fields_rate` | `review_action.action_type`, `order_item.order_id` | Anzahl `correct` ÷ ausgelesene Felder (3 je Bestellung + 3 je Position) |
 | Automatisch korrigierte Angaben | `cleaning_operations` | `validation_check.severity` | Anzahl Einträge mit Schweregrad `info` |
-| Trefferquote Stammdatenabgleich (FA-39) | `master_data_match_rate` | `orders.customer_id`, `orders.branch_id`, `order_item.match_status` | zugeordnet ÷ zuzuordnen (Kunde und Lieferort je Bestellung, jede Position);
+| Trefferquote Stammdatenabgleich (FA-39) | `master_data_match_rate` | `orders.customer_id`, `orders.branch_id`, `order_item.match_status` | zugeordnet ÷ zuzuordnen (Kunde und Lieferort je Bestellung, jede Position); zugeordnet = Wert gesetzt bzw. `match_status` = `matched` |
+| Import (PZ-01) | `test_run.import` | `orders.status`, `ground_truth.expected_json` | lesbare Testbestellungen (Soll-Status ≠ `import_failed`), davon ohne Status `import_failed` |
+| Extraktion (PZ-02) | `test_run.extraction` | `extraction.raw_response` (letzter Eintrag je Bestellung), `ground_truth.expected_json`, `customer.name`, `customer_branch` | Vergleich je Feld wie `src/evaluate_extraction.py`; total ohne nicht prüfbare Felder |
+| Pflichtfelder (PZ-03) | `test_run.required_fields` | `orders.customer_id`, `orders.branch_id`, `orders.delivery_date`, `order_item.article_id`, `order_item.quantity`, `order_item.unit` | nur fehlerfreie Testbestellungen; befüllte Pflichtfelder ÷ alle Pflichtfelder |
+| Stammdatenabgleich (PZ-04) | `test_run.master_data` | `orders.customer_id`, `orders.branch_id`, `order_item.article_id` → `article.article_number`, `ground_truth.expected_json` | Werte gleich Soll ÷ Soll-Werte, die nicht leer sind |
+| Fehlererkennung (PZ-05) | `test_run.error_detection` | `validation_check.check_type` (`warning`, `error`), `ground_truth.expected_json.expected_findings` | erwartete Befunde, die als `check_type` vorkommen ÷ alle erwarteten Befunde |
+| Fehlalarme (PZ-08) | `test_run.false_alarms` | wie PZ-05 | gemeldete Befunde, die nicht erwartet sind ÷ alle gemeldeten Befunde |
+| Automatisierung fehlerfreier Bestellungen (PZ-06) | `test_run.automation_clean` | `orders.status`, `review_action.order_id`, `ground_truth.expected_json.expected_findings` | fehlerfreie Testbestellungen mit Status `transmitted` ohne Eintrag in `review_action` ÷ alle fehlerfreien Testbestellungen |
+
+| Gruppe in `error_types` | Fehlercodes |
+|---|---|
+| `article` (Artikel) | `no_items`, `unknown_article`, `ambiguous_article`, `article_number_name_conflict`, `duplicate_position` |
+| `quantity` (Menge) | `missing_quantity`, `quantity_not_positive`, `quantity_too_high`, `unit_mismatch`, `ambiguous_number_format` |
+| `date` (Datum) | `missing_delivery_date`, `date_in_past`, `date_unclear`, `date_invalid`, `date_too_short_notice` |
+| `customer_location` (Kunde, Lieferort) | `unknown_customer`, `sender_customer_mismatch`, `forwarded_customer_unconfirmed`, `unknown_delivery_location`, `delivery_location_other_customer`, `multiple_delivery_locations` |
+| `order_type` (Doppelt, Nachtrag, Storno) | `duplicate_order`, `supplement_order`, `cancellation`, `not_an_order` |
+| `unreadable_file` (Datei unlesbar) | `unreadable_file` |
+| `instruction` (Anweisung) | `suspicious_instruction` |
 
 ---
 
