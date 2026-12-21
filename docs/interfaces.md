@@ -486,7 +486,7 @@ Jede Aktion wird in `review_action` gespeichert (FA-32).
   "rejected": 4,
   "import_failed": 4,
   "automation_rate": 0.65,
-  "avg_lead_time_minutes": { "auto": 1.8, "manual": 46.5 },
+  "median_lead_time_minutes": { "auto": 1.8, "manual": 46.5 },
   "exception_rate": 0.28,
   "error_types": { "ambiguous_article": 19, "unknown_customer": 6, "invalid_date": 4, "duplicate": 5 },
   "transmission": { "transmitted": 106, "already_in_erp": 3, "retries": 7, "failed": 2, "not_transmittable": 1 },
