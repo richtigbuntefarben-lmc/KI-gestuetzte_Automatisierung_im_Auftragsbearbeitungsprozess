@@ -6,6 +6,7 @@ How good the model itself is, is measured separately on the 60 test documents.
 """
 
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -110,7 +111,7 @@ def test_schema_for_ollama_has_no_references():
 
 def test_prompt_has_version_and_no_comments():
     version, text = load_prompt()
-    assert version == "order_extraction_v1"
+    assert re.fullmatch(r"order_extraction_v\d+", version)
     assert not any(line.startswith("#") for line in text.splitlines())
     assert "Erfinde nichts" in text
 
@@ -139,7 +140,7 @@ def test_good_answer_is_extracted(e01):
     assert result["status"] == "extracted"
     assert result["attempts"] == 1
     assert result["data"] == GOOD_ANSWER
-    assert result["prompt_version"] == "order_extraction_v1"
+    assert result["prompt_version"] == load_prompt()[0]
     assert result["model"] == "qwen2.5:7b"
 
 

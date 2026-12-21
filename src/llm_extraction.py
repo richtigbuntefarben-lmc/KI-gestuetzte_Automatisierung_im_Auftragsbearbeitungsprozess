@@ -39,7 +39,8 @@ DEFAULTS = {
     "OLLAMA_MODEL": "qwen2.5:7b",
     "OLLAMA_TIMEOUT": "180",
 }
-MAX_ATTEMPTS = 2  # one retry if the answer breaks the schema (interfaces.md 5.4)
+MAX_ATTEMPTS = 2       # one retry if the answer breaks the schema (interfaces.md 5.4)
+CONTEXT_LENGTH = 8192  # tokens the model reads at once; long orders need more than the default
 
 
 # --------------------------------------------------------------------------
@@ -107,7 +108,7 @@ def call_ollama(messages: list[dict], schema: dict, config: dict) -> str:
         "messages": messages,
         "format": schema,
         "stream": False,
-        "options": {"temperature": 0},
+        "options": {"temperature": 0, "num_ctx": CONTEXT_LENGTH},
     }
     request = urllib.request.Request(
         config["OLLAMA_HOST"].rstrip("/") + "/api/chat",

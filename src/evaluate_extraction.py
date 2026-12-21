@@ -104,7 +104,8 @@ def compare_location(extracted, branch_id, master) -> str:
         # no separate delivery address in the text means delivery to head office
         return CORRECT if branch["name"] == "Hauptsitz" else EMPTY
     found = simplify(extracted)
-    hints = [simplify(branch["postal_code"]), simplify(branch["street"])]
+    # postal code, street or city, e.g. "unsere Filiale in Düsseldorf"
+    hints = [simplify(branch["postal_code"]), simplify(branch["street"]), simplify(branch["city"])]
     return CORRECT if any(h and h in found for h in hints) else WRONG
 
 

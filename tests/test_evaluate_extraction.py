@@ -38,6 +38,10 @@ def test_location_found_by_postal_code():
     assert ev.compare_location("Brandenburger Str. 55, 14467 Potsdam", 43, MASTER) == ev.CORRECT
 
 
+def test_location_found_by_city():
+    assert ev.compare_location("unsere Filiale in Potsdam", 43, MASTER) == ev.CORRECT
+
+
 def test_missing_location_means_head_office():
     assert ev.compare_location(None, 41, MASTER) == ev.CORRECT
     assert ev.compare_location(None, 43, MASTER) == ev.EMPTY
