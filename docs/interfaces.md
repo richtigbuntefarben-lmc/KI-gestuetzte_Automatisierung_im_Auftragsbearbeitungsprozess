@@ -474,34 +474,57 @@ Jede Aktion wird in `review_action` gespeichert (FA-32).
 
 ### 8.4 Kennzahlen
 
-`GET /metrics?from=2026-12-01&to=2026-12-14`
+`GET /metrics?from=2026-12-07&to=2026-12-11`
 
 ```json
 {
-  "period": { "from": "2026-12-01", "to": "2026-12-14" },
+  "period": { "from": "2026-12-07", "to": "2026-12-11" },
   "orders_total": 120,
-  "orders_by_channel": { "email": 74, "pdf": 31, "excel": 15 },
-  "auto_processed": 78,
-  "manual_review": 34,
+  "orders_by_channel": { "email": 52, "pdf": 34, "excel": 26, "txt": 8 },
+  "auto_processed": 46,
+  "manual_review": 9,
   "rejected": 4,
-  "import_failed": 4,
-  "automation_rate": 0.65,
-  "median_lead_time_minutes": { "auto": 1.8, "manual": 46.5 },
-  "exception_rate": 0.28,
-  "error_types": { "ambiguous_article": 19, "unknown_customer": 6, "invalid_date": 4, "duplicate": 5 },
-  "transmission": { "transmitted": 106, "already_in_erp": 3, "retries": 7, "failed": 2, "not_transmittable": 1 },
-  "manually_corrected_fields_rate": 0.07,
-  "master_data_match_rate": 0.91,
-  "cleaning_operations": 214,
-  "ground_truth": {
-    "evaluated_orders": 50,
-    "field_accuracy": 0.94,
-    "item_match_accuracy": 0.88
+  "import_failed": 3,
+  "automation_rate": 0.38,
+  "automation_by_day": { "2026-12-07": 0.36, "2026-12-08": 0.41, "2026-12-09": 0.35, "2026-12-10": 0.40, "2026-12-11": 0.38 },
+  "median_lead_time_minutes": { "auto": 0.3, "manual": 41 },
+  "saved_hours": 6.1,
+  "saved_cost_eur": 215,
+  "exception_rate": 0.45,
+  "error_types": { "article": 18, "quantity": 14, "date": 12, "customer_location": 9, "order_type": 6, "unreadable_file": 3, "instruction": 1 },
+  "transmission": { "transmitted": 101, "already_in_erp": 2, "retries": 5, "failed": 0, "not_transmittable": 1 },
+  "erp_transmission": { "hit": 101, "total": 101 },
+  "manually_corrected_fields_rate": 0.05,
+  "cleaning_operations": 284,
+  "master_data_match_rate": 0.93,
+  "test_run": {
+    "import": { "hit": 117, "total": 117 },
+    "extraction": { "hit": 1012, "total": 1124 },
+    "required_fields": { "hit": 52, "total": 54 },
+    "master_data": { "hit": 352, "total": 378 },
+    "error_detection": { "hit": 58, "total": 63 },
+    "false_alarms": { "hit": 7, "total": 72 },
+    "automation_clean": { "hit": 46, "total": 54 }
   }
 }
 ```
 
-Prozesskennzahlen kommen aus `orders`, `validation_check`, `review_action`, `erp_transmission` und `process_event`. Die Qualitätskennzahlen unter `ground_truth` vergleichen die Ergebnisse der Testbestellungen mit `ground_truth.expected_json`. Derselbe Vergleich läuft auch in Pytest.
+Alle Werte beziehen sich auf Bestellungen, deren `orders.received_at` im gewählten Zeitraum liegt. Werte unter `test_run` gelten nur für Bestellungen mit Eintrag in `ground_truth` (violette Kacheln); derselbe Vergleich läuft auch in Pytest. Die Ampel berechnet das Dashboard aus `hit ÷ total` und den Schwellen in `Dashboard_KPIs_Design.md`.
+
+| Anzeige im Dashboard | Feld | Quelle | Berechnung |
+|---|---|---|---|
+| Bestellungen je Kanal | `orders_total`, `orders_by_channel` | `orders.source_channel` | Anzahl Bestellungen, gesamt und je Kanal |
+| Automatisierung, Automatisierung je Tag | `auto_processed`, `automation_rate`, `automation_by_day` | `orders.status`, `review_action.order_id` | automatisch verarbeitet = Status `transmitted` und kein Eintrag in `review_action`; Quote = automatisch verarbeitet ÷ `orders_total`; je Tag nach `DATE(received_at)` |
+| Offen in Prüfung | `manual_review` | `orders.status` | Anzahl mit Status `review_required` |
+| – | `rejected`, `import_failed` | `orders.status` | Anzahl mit Status `rejected` bzw. `import_failed` |
+| Durchlaufzeit automatisch, manuell | `median_lead_time_minutes` | `process_event.status_to`, `process_event.created_at`, `review_action.order_id` | je übertragener Bestellung: Zeit vom ersten Eintrag in `process_event` bis `status_to` = `transmitted`; Median getrennt nach ohne und mit Eintrag in `review_action` |
+| Kostenersparnis | `saved_hours`, `saved_cost_eur` | `auto_processed`, Einstellungen `MINUTES_PER_ORDER` und `HOURLY_RATE_EUR` | Stunden = automatisch verarbeitet × Minuten je Bestellung ÷ 60; Euro = Stunden × Stundensatz |
+| Ausnahmequote (FA-39) | `exception_rate` | `process_event.status_to` | Bestellungen mit mindestens einem `status_to` = `review_required` ÷ `orders_total` |
+| Warum Bestellungen in die Prüfung gehen | `error_types` | `validation_check.check_type`, `validation_check.severity`; `orders.status` | Anzahl Befunde mit Schweregrad `warning` oder `error`, zusammengefasst nach Gruppe (Tabelle unten); „Datei unlesbar“ = Anzahl mit Status `import_failed` |
+| ERP-Übertragung | `erp_transmission`, `transmission` | `process_event.status_to`, `orders.status`, `erp_transmission.already_in_erp`, `erp_transmission.attempt_no` | hit = Status `transmitted`; total = Bestellungen mit `status_to` = `auto_approved` oder `approved`; Wiederholungen = Versuche mit `attempt_no` > 1 |
+| Manuell korrigierte Felder | `manually_corrected_fields_rate` | `review_action.action_type`, `order_item.order_id` | Anzahl `correct` ÷ ausgelesene Felder (3 je Bestellung + 3 je Position) |
+| Automatisch korrigierte Angaben | `cleaning_operations` | `validation_check.severity` | Anzahl Einträge mit Schweregrad `info` |
+| Trefferquote Stammdatenabgleich (FA-39) | `master_data_match_rate` | `orders.customer_id`, `orders.branch_id`, `order_item.match_status` | zugeordnet ÷ zuzuordnen (Kunde und Lieferort je Bestellung, jede Position);
 
 ---
 
